@@ -1,0 +1,61 @@
+{
+  "schema_version": "saig-reception-resources/v1",
+  "data_mode": "SIMULATED_ADAPTER",
+  "truth_boundary": "这些数据用于展示动态资源适配器的接口、新鲜度和权限设计，不代表真实业务系统当前状态。",
+  "resources": [
+    {
+      "resource_id": "gov-queue",
+      "kind": "government_queue",
+      "title": "政务大厅排队",
+      "value": "当前叫号至 A038，预计等待 18 分钟",
+      "source": "政务大厅演示适配器",
+      "freshness": "SIMULATED_FRESH",
+      "tags": ["政务", "办事", "大厅", "取号", "排队"]
+    },
+    {
+      "resource_id": "park-vacancy",
+      "kind": "park_vacancy",
+      "title": "园区空间",
+      "value": "可预约厂房 2,400 平方米；写字楼整层 860 平方米",
+      "source": "园区资源演示适配器",
+      "freshness": "SIMULATED_FRESH",
+      "tags": ["园区", "厂房", "写字楼", "招商", "投资", "智能制造"]
+    },
+    {
+      "resource_id": "meeting-room",
+      "kind": "meeting_capacity",
+      "title": "会议场地",
+      "value": "20 人会议室可用；100 人路演厅需人工确认",
+      "source": "会场资源演示适配器",
+      "freshness": "SIMULATED_FRESH",
+      "tags": ["会议", "会议室", "路演", "洽谈", "考察团"]
+    },
+    {
+      "resource_id": "museum-slots",
+      "kind": "museum_slots",
+      "title": "文博场馆预约",
+      "value": "下午 14:00 剩余 12 个预约名额",
+      "source": "场馆预约演示适配器",
+      "freshness": "SIMULATED_FRESH",
+      "tags": ["博物馆", "场馆", "预约", "研学", "参观"]
+    },
+    {
+      "resource_id": "parking",
+      "kind": "parking",
+      "title": "停车场",
+      "value": "地下停车场剩余 37 个车位",
+      "source": "停车场演示适配器",
+      "freshness": "SIMULATED_FRESH",
+      "tags": ["停车", "停车场", "车位", "自驾"]
+    },
+    {
+      "resource_id": "shuttle",
+      "kind": "city_shuttle",
+      "title": "城际专线",
+      "value": "下一班城际专线 15:30 发车，余票 9 张",
+      "source": "交通专线演示适配器",
+      "freshness": "SIMULATED_FRESH",
+      "tags": ["班车", "专线", "城际", "交通", "车票"]
+    }
+  ]
+}

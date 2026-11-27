@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4fbff"/>
+      <stop offset=".58" stop-color="#edf7ff"/>
+      <stop offset="1" stop-color="#fff7ee"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8fc8f2" stop-opacity=".12"/>
+      <stop offset=".5" stop-color="#4d9ad9" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#1f66b5" stop-opacity=".18"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="520" rx="54" fill="url(#paper)"/>
+  <circle cx="760" cy="102" r="58" fill="#f5c667" opacity=".66"/>
+  <circle cx="760" cy="102" r="90" fill="none" stroke="#f2c77d" stroke-width="2" opacity=".32"/>
+  <circle cx="696" cy="234" r="168" fill="#bfe0fa" opacity=".2"/>
+  <path d="M0 420 C158 362 276 456 422 410 C577 362 718 438 900 374 L900 520 L0 520 Z"
+        fill="url(#river)"/>
+  <path d="M0 445 C162 389 290 478 438 431 C590 383 730 456 900 401"
+        fill="none" stroke="#8ec8ef" stroke-width="4" opacity=".35"/>
+  <path d="M0 476 C171 428 298 500 456 462 C610 425 752 487 900 447"
+        fill="none" stroke="#d3ebfa" stroke-width="3" opacity=".8"/>
+  <g fill="none" stroke="#6ca9d7" stroke-width="3" opacity=".32">
+    <path d="M21 385 L86 385 L86 431 M87 401 L132 401 L132 431"/>
+    <path d="M158 365 L198 365 L198 431 M199 390 L246 390 L246 431"/>
+    <path d="M267 376 L312 376 L312 431 M313 351 L361 351 L361 431"/>
+    <path d="M719 372 L770 372 L770 431 M771 391 L821 391 L821 431"/>
+  </g>
+  <path d="M114 116 C135 94 155 94 176 116" fill="none" stroke="#d48a63" stroke-width="4" opacity=".48"/>
+  <path d="M172 116 L205 91" fill="none" stroke="#d48a63" stroke-width="3" opacity=".36"/>
+  <circle cx="88" cy="84" r="7" fill="#d48a63" opacity=".5"/>
+  <circle cx="286" cy="132" r="3" fill="#1f66b5" opacity=".2"/>
+  <circle cx="321" cy="102" r="2" fill="#1f66b5" opacity=".18"/>
+  <circle cx="354" cy="146" r="2.5" fill="#1f66b5" opacity=".14"/>
+  <path d="M43 270 C67 254 91 254 115 270" fill="none" stroke="#8fbde0" stroke-width="3" opacity=".18"/>
+</svg>

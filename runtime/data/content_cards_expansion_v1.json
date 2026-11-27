@@ -1,0 +1,141 @@
+{
+  "schema_version": "saig-content-cards/v1",
+  "as_of": "2026-11-24",
+  "cards": [
+    {
+      "id": "saig-overview",
+      "title": "SAIG 赛事总览",
+      "text": "SAIG 数命SPU国际AI大赛由数命SPU·江岸社区发起并出资100万美元举办，面向全球AI开发者、各行业从业者和学生。赛事由线上预选、线下比赛和赛后市场验证组成，重点看参赛者能否理解真实需求、调用AI组织执行并形成可验收成果。官网当前主题为“让 AI 属于每一个人 / AI For Everyone”。",
+      "tags": ["saig", "contest", "overview", "mission"],
+      "keywords": ["SAIG是什么", "SAIG赛事", "SAIG比赛", "数命SPU国际AI大赛", "AI For Everyone", "让AI属于每一个人", "国际AI大赛"],
+      "content_type": "competition",
+      "source": {
+        "file": "SAIG数命SPU国际AI大赛说明.docx",
+        "section": "赛事定位",
+        "related_sources": ["competition_rules_v0.json"]
+      }
+    },
+    {
+      "id": "saig-city-receptionist",
+      "title": "SAIG 城市 AI 接待员使命",
+      "text": "赛事希望作品成为面向武汉来宾的城市AI接待员：能够介绍武汉、介绍数命SPU社区、给出武汉旅游规划，并解释数命SPU与SAIG。产品还应具备信息咨询、导览和多语言接待能力；AI负责具体服务，真人运营者或团队负责维护、交付并承担结果责任。",
+      "tags": ["saig", "city_agent", "receptionist", "requirements"],
+      "keywords": ["城市AI接待员", "武汉数命SPU城市AI接待员", "四项功能", "线上赛要求", "介绍武汉", "介绍社区", "旅游规划", "多语言接待", "导览"],
+      "content_type": "competition",
+      "source": {
+        "file": "competition_rules_v0.json",
+        "section": "online_challenge",
+        "related_sources": ["SAIG数命SPU国际AI大赛说明.docx"]
+      }
+    },
+    {
+      "id": "spu-community-guanggu-saig-bridge",
+      "title": "数命 SPU、社区、光谷、SAIG 与城市接待员关系",
+      "text": "把五个名字连起来：数命SPU是数命提出的超级个体单元与工作方法，强调人的判断、选择、行动和责任承载AI能力；数命SPU社区是这套方法在武汉的实体空间和协作网络，江岸智民里与光谷创新天地是其中两个布局点；光谷是社区在武汉的一个空间与创新场景，不等同于整个社区；SAIG是围绕数命SPU理念举办的国际AI大赛，赛事要求作品成为面向武汉的城市AI接待员；城市AI接待员是赛事希望的产品形态，负责介绍武汉、社区、旅游规划并解释SPU与SAIG。",
+      "tags": ["community", "guanggu", "spu", "saig", "receptionist", "relationship"],
+      "keywords": ["数命社区、光谷、SPU、SAIG、城市接待员之间是什么关系", "数命社区 光谷 SPU SAIG 城市接待员 关系", "社区和光谷什么关系", "SPU、SAIG和接待员", "五个名字关系", "数命社区和光谷", "城市接待员是什么"],
+      "content_type": "concept_bridge",
+      "source": {
+        "file": "SAIG数命SPU国际AI大赛说明.docx",
+        "section": "赛事定位与城市AI接待员",
+        "related_sources": ["数命SPU说明.docx", "数命SPU社区说明.docx", "competition_rules_v0.json"]
+      }
+    },
+    {
+      "id": "saig-incentives",
+      "title": "SAIG 赛事激励与岗位探索",
+      "text": "赛事总价值约100万美元，其中现金50万美元、模型使用额度50万美元。人气第一名另有岗位探索：武汉SPU·AI接待员，月薪1万美元并配社保；该机会以正式录用条件为准，不把赛事名次自动等同于录用。",
+      "tags": ["saig", "prize", "job", "incentive", "dynamic"],
+      "keywords": ["SAIG奖金", "100万美元", "50万美元现金", "模型额度", "月薪1万美元", "AI接待员岗位", "社保", "人气第一"],
+      "content_type": "competition",
+      "source": {
+        "file": "competition_rules_v0.json",
+        "section": "prizes"
+      }
+    },
+    {
+      "id": "community-audience-resources",
+      "title": "数命社区面向谁、提供什么",
+      "text": "数命SPU社区面向全球AI开发者、创业者以及希望学习和使用AI的人群，结合线上协作与线下空间，汇集订单、市场、政策、人才、教育、文旅、创业和就业资源。其路径是让人从了解AI、学会AI，逐步走到使用AI完成真实项目并参与社会生产。",
+      "tags": ["community", "audience", "resources", "global"],
+      "keywords": ["社区面向谁", "全球开发者", "创业者", "学生", "学习AI", "使用AI", "就业资源", "文旅资源"],
+      "content_type": "knowledge",
+      "source": {
+        "file": "数命SPU社区说明.docx",
+        "section": "社区定位与总体布局"
+      }
+    },
+    {
+      "id": "community-supply-demand",
+      "title": "数命社区的供需对接与项目路演",
+      "text": "社区的供需交流围绕需求展示、项目路演、合作交流和供需对接平台展开。需求方可以了解AI能解决哪些实际问题；人才和创业团队可以找到适合自身能力的项目，再围绕具体需求建立合作，把技术能力转成实际交付。",
+      "tags": ["community", "supply_demand", "roadshow", "delivery"],
+      "keywords": ["供需对接", "项目路演", "需求展示", "合作交流", "需求方", "创业团队", "实际交付"],
+      "content_type": "knowledge",
+      "source": {
+        "file": "数命SPU社区说明.docx",
+        "section": "供需交流"
+      }
+    },
+    {
+      "id": "community-visit-anchors",
+      "title": "数命社区怎么找：智民里与光谷",
+      "text": "当前官方材料列出两个地点：武汉江岸智民里和武汉光谷创新天地，地图检索可直接使用这两个名称。具体楼栋、访客入口、开放接待时间、预约方式和当期活动不在离线知识库中，抵达前应通过官方渠道确认。",
+      "tags": ["community", "location", "access", "dynamic"],
+      "keywords": ["智民里怎么去", "光谷创新天地怎么去", "社区在哪", "社区地址", "访客入口", "地图搜索", "到访"],
+      "content_type": "truth_boundary",
+      "source": {
+        "file": "数命SPU社区说明.docx",
+        "section": "社区布局"
+      }
+    },
+    {
+      "id": "wuhan-museum-highlights",
+      "title": "湖北省博物馆不能错过什么",
+      "text": "官方手册把曾侯乙编钟和越王勾践剑列为代表看点：曾侯乙编钟体现中国古代乐器与青铜工艺的高峰，越王勾践剑可在展厅近距离观察纹饰。湖北省博物馆常与东湖、武汉大学、楚河汉街组成荆楚文脉线；展厅、预约和演出安排以当天官方信息为准。",
+      "tags": ["wuhan", "museum", "culture", "route", "indoor"],
+      "keywords": ["湖北省博物馆", "曾侯乙编钟", "编钟", "越王勾践剑", "博物馆看什么", "荆楚文脉", "东湖", "武汉大学"],
+      "content_type": "knowledge",
+      "source": {
+        "file": "2026武汉旅游产品手册.pdf",
+        "pages": [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+      }
+    },
+    {
+      "id": "wuhan-city-symbols",
+      "title": "武汉的城市符号与历史根脉",
+      "text": "水杉是武汉市树，梅花是市花；武汉城市精神是“敢为人先，追求卓越”，城市形象口号是“武汉，每天不一样！”。盘龙城遗址把武汉城市历史追溯到约3500年前的商代，可与汉口开埠、辛亥首义、近现代工业和高校文化一起构成多层城市故事。",
+      "tags": ["wuhan", "history", "culture", "symbols"],
+      "keywords": ["武汉市树", "水杉", "市花", "梅花", "敢为人先", "每天不一样", "盘龙城", "城市历史", "城市精神"],
+      "content_type": "knowledge",
+      "source": {
+        "file": "武汉概览.pdf",
+        "pages": [2, 3]
+      }
+    },
+    {
+      "id": "spu-concrete-case",
+      "title": "一个 SPU 如何完成真实订单",
+      "text": "示例：客户要做一个门店导览Agent。SPU先判断目标和边界，再选择合适的AI与工具；把需求拆成资料整理、路线设计、语音交互和测试；组织模型、数据及开发资源完成可运行原型；最后按验收结果修正问题，并为错误和交付质量负责。这是基于五项能力构造的说明性样例，不代表所有项目只有这一流程。",
+      "tags": ["spu", "case", "delivery", "responsibility"],
+      "keywords": ["SPU案例", "SPU怎么工作", "真实订单", "门店导览Agent", "判断目标", "任务拆解", "完成交付", "承担责任"],
+      "content_type": "illustrative_case",
+      "source": {
+        "file": "数命SPU说明.docx",
+        "section": "五项能力；说明性示例由本项目整理"
+      }
+    },
+    {
+      "id": "spu-value-boundary",
+      "title": "U=P^S 为什么判断错了会被 AI 放大",
+      "text": "P 表示人的判断、选择、行动和责任，S 表示 AI 带来的能力。人的判断可靠时，S 越强，创造的价值越容易被放大；如果判断和责任本身不可靠，更强的 AI 只会更快、更大规模地放大错误。所以 SPU 的核心不是会调用工具，而是先判断、再组织执行，并对结果负责。",
+      "tags": ["spu", "judgment", "responsibility", "risk"],
+      "keywords": ["P大于1", "P小于1", "AI放大错误", "判断不可靠", "U=P^S", "价值公式", "会工具不等于SPU"],
+      "content_type": "knowledge",
+      "source": {
+        "file": "数命SPU说明.docx",
+        "section": "SPU 定义与价值公式"
+      }
+    }
+  ]
+}

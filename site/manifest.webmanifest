@@ -1,0 +1,18 @@
+{
+  "name": "SAIG 城市 AI 接待员静态体验",
+  "short_name": "SAIG 静态体验",
+  "description": "无需 Host、模型 API 或网络请求的城市接待员交互预览。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#06141f",
+  "theme_color": "#071b2a",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "media/assistant_mark_512.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

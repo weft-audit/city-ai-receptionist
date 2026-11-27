@@ -1,0 +1,47 @@
+{
+  "schema_version": "saig-reception-policies/v1",
+  "data_mode": "DEMO_POLICY_LIBRARY",
+  "truth_boundary": "政策条目只用于展示按企业类型、行业、投资额和属地匹配的产品结构，不构成正式政策解释或承诺。",
+  "policies": [
+    {
+      "policy_id": "advanced-manufacturing-2026",
+      "title": "先进制造业项目支持",
+      "version": "DEMO-2026.11",
+      "effective_from": "2026-11-01",
+      "audience": "投资客商",
+      "public_summary": "制造业项目可依据投资规模、产业方向和落地园区进入支持评估；具体比例和申报条件需由主管部门确认。",
+      "internal_note": "涉及土地底价、税收返还和“一企一议”条件时，不得在访客端直接给出承诺。",
+      "tags": ["制造", "智能制造", "投资", "厂房", "招商", "补贴", "产业"]
+    },
+    {
+      "policy_id": "talent-settlement-2026",
+      "title": "人才与落户服务",
+      "version": "DEMO-2026.11",
+      "effective_from": "2026-11-01",
+      "audience": "人才与企业",
+      "public_summary": "人才服务需结合学历、职称、岗位、社保和所属区域核对，接待端只能提供适用条件清单。",
+      "internal_note": "不得把其他城市人才政策混入本市口径；个案差异转人社或属地窗口确认。",
+      "tags": ["人才", "落户", "社保", "职称", "学历", "就业"]
+    },
+    {
+      "policy_id": "meeting-support-2026",
+      "title": "会议与路演接待",
+      "version": "DEMO-2026.11",
+      "effective_from": "2026-11-01",
+      "audience": "考察团与客商",
+      "public_summary": "会议、路演和洽谈场地根据人数、设备、时段和接待级别确认，容量信息只作为候选。",
+      "internal_note": "重要接待、超 100 人活动和高规格陪同必须人工确认。",
+      "tags": ["会议", "会议室", "路演", "考察团", "洽谈"]
+    },
+    {
+      "policy_id": "museum-visit-2026",
+      "title": "文博场馆参观",
+      "version": "DEMO-2026.11",
+      "effective_from": "2026-11-01",
+      "audience": "游客与研学",
+      "public_summary": "场馆预约、开放时间和讲解安排以场馆当日公告和预约结果为准。",
+      "internal_note": "闭馆、临时展陈调整和团队讲解需在出发前复核。",
+      "tags": ["博物馆", "场馆", "预约", "研学", "参观", "讲解"]
+    }
+  ]
+}

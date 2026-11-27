@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7fcff"/>
+      <stop offset="1" stop-color="#d8efff"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1769c2"/>
+      <stop offset="1" stop-color="#0c3f78"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0b3156" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="156" fill="url(#paper)"/>
+  <circle cx="374" cy="132" r="46" fill="#f1b755"/>
+  <circle cx="374" cy="132" r="64" fill="none" stroke="#f1b755" stroke-width="4" opacity=".35"/>
+  <g filter="url(#shadow)" fill="none" stroke="url(#ink)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M142 326V208c0-34 28-62 62-62h104c34 0 62 28 62 62v118"/>
+    <path d="M104 326h304"/>
+    <path d="M184 326v-74c0-18 14-32 32-32h80c18 0 32 14 32 32v74"/>
+    <path d="M256 102v-34"/>
+  </g>
+  <circle cx="256" cy="52" r="13" fill="#e57755"/>
+  <path d="M92 380c78-40 152 44 238 4 38-18 70-19 94-10" fill="none" stroke="#56a8e8" stroke-width="19" stroke-linecap="round"/>
+  <path d="M76 421c84-36 164 37 250 3 36-15 68-15 97-4" fill="none" stroke="#8bc9f3" stroke-width="12" stroke-linecap="round" opacity=".9"/>
+</svg>

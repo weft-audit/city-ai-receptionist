@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8faf1"/><stop offset="1" stop-color="#e3f4f2"/></linearGradient></defs>
+  <rect width="1600" height="1000" fill="url(#paper)"/>
+  <g transform="skewY(-6)">
+    <rect x="110" y="250" width="380" height="250" rx="20" fill="#d6b184" stroke="#715947" stroke-width="12"/>
+    <rect x="540" y="170" width="430" height="310" rx="22" fill="#e8c9a1" stroke="#715947" stroke-width="12"/>
+    <rect x="1020" y="270" width="470" height="260" rx="22" fill="#d4ad80" stroke="#715947" stroke-width="12"/>
+    <rect x="270" y="600" width="470" height="260" rx="22" fill="#e7c89f" stroke="#715947" stroke-width="12"/>
+    <rect x="850" y="640" width="540" height="240" rx="22" fill="#d8b58a" stroke="#715947" stroke-width="12"/>
+  </g>
+  <path d="M120 580h1360M520 120v760M1020 180v680" stroke="#f8f2e7" stroke-width="70"/>
+  <g fill="#3b926e"><circle cx="180" cy="170" r="54"/><circle cx="930" cy="110" r="68"/><circle cx="1480" cy="170" r="58"/><circle cx="1030" cy="930" r="60"/><circle cx="470" cy="940" r="54"/></g>
+  <g fill="#e9825f"><circle cx="660" cy="430" r="22"/><circle cx="760" cy="430" r="22"/><circle cx="860" cy="430" r="22"/><circle cx="730" cy="740" r="22"/><circle cx="830" cy="740" r="22"/></g>
+</svg>

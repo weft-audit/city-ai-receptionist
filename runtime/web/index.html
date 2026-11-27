@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="城市 AI 接待员：陪你看城、找路、过日子。"
+    />
+    <title>城市 AI 接待员</title>
+    <link rel="stylesheet" href="/assets/styles.css?v=20261127-public-safe-assets" />
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <div id="entranceOverlay" class="entrance-overlay" aria-hidden="true">
+      <div class="entrance-mark" aria-hidden="true"><span>AI</span></div>
+      <strong>城市 AI 接待员</strong>
+      <span>陪你看城，也陪你过日子</span>
+    </div>
+
+    <div id="appFrame" class="app-frame">
+      <header class="app-header">
+        <div class="identity">
+          <div class="avatar-wrap avatar-badge" aria-hidden="true">
+            <span class="avatar-text">AI</span>
+          </div>
+          <div class="identity-copy">
+            <h1>城市 AI 接待员</h1>
+            <p>陪你看城、找路、过日子</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="status-pills" aria-label="运行状态">
+            <span id="modelBadge" class="pill pill-model">本地确定性</span>
+            <span id="connectionState" class="pill pill-connection is-offline"
+              >正在连接</span
+            >
+            <span id="sessionState" class="pill pill-session">待命</span>
+          </div>
+          <button
+            id="newSessionButton"
+            class="header-button new-session-button"
+            type="button"
+            title="开启新会话并保留旧会话记录"
+          >
+            新会话
+          </button>
+          <a class="header-button reception-button" href="/reception">
+            接待台
+          </a>
+          <button
+            id="capabilitiesButton"
+            class="header-button capabilities-button"
+            type="button"
+            aria-controls="capabilitiesDrawer"
+            aria-expanded="false"
+          >
+            能力
+          </button>
+          <button
+            id="settingsButton"
+            class="header-button settings-button"
+            type="button"
+            aria-controls="settingsDrawer"
+            aria-expanded="false"
+          >
+            设置
+          </button>
+        </div>
+      </header>
+
+      <section class="location-dock" aria-labelledby="locationTitle">
+        <span class="location-mark" aria-hidden="true">位</span>
+        <div class="location-copy">
+          <div class="location-heading">
+            <strong id="locationTitle">随行定位未开启</strong>
+            <span id="locationMode" class="location-mode">按需开启</span>
+          </div>
+          <p id="locationDetail">打开定位后，接待员才能结合当前位置讲解和排路线。</p>
+          <span id="locationMeta" class="location-meta" hidden></span>
+        </div>
+        <button id="mapButton" class="compact-button" type="button" disabled>
+          地图
+        </button>
+        <label class="toggle-control" title="开启或关闭随行定位">
+          <input id="realtimeToggle" type="checkbox" aria-label="随行定位" />
+          <span class="toggle-track" aria-hidden="true"><span></span></span>
+        </label>
+      </section>
+
+      <section id="modelNotice" class="model-notice" aria-live="polite" hidden>
+        <span class="model-notice-dot" aria-hidden="true"></span>
+        <div class="model-notice-copy">
+          <strong>本地模式</strong>
+          <span>暂未搭载 DeepSeek API Key。本地知识、路线和地图仍可使用。</span>
+        </div>
+        <button id="modelNoticeSettings" class="compact-button" type="button">
+          配置 Key
+        </button>
+      </section>
+
+      <section id="pairPanel" class="pair-panel" hidden>
+        <div class="pair-copy">
+          <span class="eyebrow">临时接入</span>
+          <strong>连接一次性 Host</strong>
+          <p id="pairDetail">请输入 Host 启动时显示的一次性配对码。</p>
+        </div>
+        <div class="pair-actions">
+          <input
+            id="pairInput"
+            type="password"
+            autocomplete="one-time-code"
+            placeholder="一次性配对码"
+          />
+          <button id="pairButton" class="primary-button" type="button" disabled>
+            配对
+          </button>
+        </div>
+      </section>
+
+      <main class="conversation-panel" aria-label="接待员对话">
+        <div id="conversationViewport" class="conversation-viewport">
+          <div id="messages" class="messages" aria-live="polite">
+            <section id="welcomeCard" class="welcome-card">
+              <div class="welcome-scene">
+                <div class="welcome-copy">
+                  <span class="welcome-kicker">SAIG 2026 · 城市服务演示</span>
+                  <h2>和这座城市，<br />好好走一程</h2>
+                  <p>一处街巷，一段江风。我来陪你慢慢讲。</p>
+                </div>
+                <div class="welcome-mark" aria-hidden="true">
+                  <span>AI</span>
+                  <small>文字型服务标识</small>
+                </div>
+              </div>
+              <div class="quick-grid" aria-label="示例任务">
+                <button
+                  class="quick-task"
+                  type="button"
+                  data-prompt="请介绍一下武汉，并推荐一个适合第一次来的人看的城市切面。"
+                >
+                  <span>01</span><strong>武汉</strong><small>城市讲解</small>
+                </button>
+                <button
+                  class="quick-task"
+                  type="button"
+                  data-prompt="请介绍数命 SPU 社区。"
+                >
+                  <span>02</span><strong>社区</strong><small>数命 SPU</small>
+                </button>
+                <button
+                  class="quick-task"
+                  type="button"
+                  data-prompt="请规划一条 90 分钟的老汉口路线，可以边走边看。"
+                >
+                  <span>03</span><strong>路线</strong><small>90 分钟</small>
+                </button>
+                <button
+                  class="quick-task"
+                  type="button"
+                  data-prompt="请说明数命 SPU 与 SAIG 的关系。"
+                >
+                  <span>04</span><strong>SAIG</strong><small>赛题说明</small>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <section class="composer-shell" aria-label="输入与语音控制">
+          <div class="composer-meta">
+            <label class="voice-reply-control">
+              <input id="voiceReplyToggle" type="checkbox" />
+              <span class="mini-toggle" aria-hidden="true"><span></span></span>
+              <span>语音代答</span>
+            </label>
+            <span id="inputStatus" class="input-status">接待员准备中</span>
+            <button id="speechStopButton" class="inline-button danger-text" type="button" hidden>
+              停止播报
+            </button>
+            <button id="resumeButton" class="inline-button" type="button" hidden>
+              继续刚才任务
+            </button>
+          </div>
+
+          <div class="composer-row">
+            <textarea
+              id="messageInput"
+              rows="1"
+              placeholder="想去哪儿、想吃什么，或了解数命 SPU"
+              aria-label="输入消息"
+            ></textarea>
+            <button
+              id="micButton"
+              class="composer-button mic-button"
+              type="button"
+              aria-label="开始语音输入"
+            >
+              说话
+            </button>
+            <button
+              id="sendButton"
+              class="composer-button send-button"
+              type="button"
+              disabled
+            >
+              发送
+            </button>
+            <button
+              id="stopButton"
+              class="composer-button stop-button"
+              type="button"
+              hidden
+            >
+              停止
+            </button>
+          </div>
+          <p class="composer-boundary">
+            Enter 发送 · Shift+Enter 换行 · 语音与定位都由你手动开启
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <div id="capabilitiesBackdrop" class="settings-backdrop" hidden>
+      <aside
+        id="capabilitiesDrawer"
+        class="settings-drawer capability-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="capabilitiesTitle"
+      >
+        <header class="drawer-header">
+          <div>
+            <h2 id="capabilitiesTitle">能力与技术链</h2>
+            <p>只展示已实现的用户能力与真实运行边界</p>
+          </div>
+          <button id="capabilitiesClose" class="header-button" type="button">
+            关闭
+          </button>
+        </header>
+
+        <div class="drawer-scroll">
+          <section class="settings-card capability-hero">
+            <span class="eyebrow">一条连续任务链</span>
+            <h3>理解 → 判断 → 规划 → 动作确认 → 审计 → 交付</h3>
+            <p>
+              城市讲解、路线、工具调用和审计不是分散按钮，它们在同一条任务里共享
+              上下文、约束和交付状态。
+            </p>
+          </section>
+
+          <section class="settings-card">
+            <div class="settings-heading">
+              <div>
+                <h3>实时能力状态</h3>
+                <p>来自当前连接、模型、搜索、地图和定位状态</p>
+              </div>
+            </div>
+            <dl class="capability-status-list">
+              <div>
+                <dt>本地核心</dt>
+                <dd id="capabilityCoreStatus">连接中</dd>
+              </div>
+              <div>
+                <dt>当前时间</dt>
+                <dd id="capabilityTimeStatus">读取中</dd>
+              </div>
+              <div>
+                <dt>模型适配器</dt>
+                <dd id="capabilityModelStatus">本地模式</dd>
+              </div>
+              <div>
+                <dt>联网搜索</dt>
+                <dd id="capabilitySearchStatus">读取中</dd>
+              </div>
+              <div>
+                <dt>高德地图</dt>
+                <dd id="capabilityMapStatus">等待定位</dd>
+              </div>
+              <div>
+                <dt>前台随行定位</dt>
+                <dd id="capabilityLocationStatus">按需开启</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="settings-card">
+            <div class="settings-heading">
+              <div>
+                <h3>现在就能试</h3>
+                <p>直接进入同一条任务链，不进入固定脚本页</p>
+              </div>
+            </div>
+            <div class="capability-quick-grid">
+              <button
+                class="soft-button capability-prompt"
+                type="button"
+                data-prompt="请先用三句话介绍武汉，再给一张能核验的官方图片。"
+                data-prompt-en="Introduce Wuhan in three sentences, then show one verifiable official image."
+              >
+                武汉讲解
+              </button>
+              <button
+                class="soft-button capability-prompt"
+                type="button"
+                data-prompt="请说明数命 SPU 社区和 SAIG 比赛的关系。"
+                data-prompt-en="Explain the relationship between the Shuming SPU community and the SAIG challenge."
+              >
+                社区与赛事
+              </button>
+              <button
+                class="soft-button capability-prompt"
+                type="button"
+                data-prompt="我只有90分钟，从江岸智民里出发，走老汉口，中途想吃点东西。"
+                data-prompt-en="I have 90 minutes. Start from Zhiminli in Jiang an, walk through old Hankou and stop for food."
+              >
+                动态路线
+              </button>
+              <button
+                class="soft-button capability-prompt"
+                type="button"
+                data-prompt="武汉现在天气怎么样？如果下雨，帮我把路线改成少淋雨、少走路的版本。"
+                data-prompt-en="What is the weather in Wuhan now? If it rains, replan for less walking and less exposure."
+              >
+                天气重排
+              </button>
+            </div>
+          </section>
+
+          <section class="settings-card">
+            <div class="settings-heading">
+              <div>
+                <h3>能力分组</h3>
+                <p>用户能力、判断治理、现场交互与本机工具</p>
+              </div>
+            </div>
+            <div class="capability-group-list">
+              <article>
+                <strong>城市接待</strong>
+                <p>
+                  武汉讲解与图片、数命 SPU、SAIG、短时/全天路线、动态重规划、
+                  天气关怀、餐饮/逛街/POI、酒店/火车/航班公开候选。
+                </p>
+              </article>
+              <article>
+                <strong>对话与现场</strong>
+                <p>
+                  文字和中英模式、语音代答、长短双路输出、停止播报/生成、
+                  上下文、会话恢复、前台随行定位。
+                </p>
+              </article>
+              <article>
+                <strong>判断、执行与审计</strong>
+                <p>
+                  必要澄清、任务版本修订、约束重排、动作确认/取消、来源与访问时间、
+                  真值边界、可观察过程、审计摘要和可复制交付卡。
+                </p>
+              </article>
+              <article>
+                <strong>本机数据与工具</strong>
+                <p>
+                  DeepSeek 可选适配、高德 LBS、Open-Meteo、Bing RSS 免 Key 搜索、
+                  国内网络图片、本地知识与路线商户索引。
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section id="capabilityInventory" class="settings-card">
+            <div class="settings-heading">
+              <div>
+                <h3>完整能力清单</h3>
+                <p>只列当前手机端和 Windows 端真实存在的能力</p>
+              </div>
+            </div>
+            <p class="capability-inventory-note">
+              除特别标注外均为双端能力；“仅手机”或“仅电脑”表示另一端没有对应入口。
+            </p>
+            <div class="capability-inventory-group">
+              <h4>城市接待 · 双端</h4>
+              <div class="capability-inventory-row"><span>武汉讲解</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>数命 SPU 社区</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>SAIG 与 SPU 知识</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>短时与全天路线</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>动态重规划</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>天气与场景关怀</span><small>双端</small><em class="settings-badge">条件可用</em></div>
+              <div class="capability-inventory-row"><span>餐饮、逛街与周边 POI</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>酒店、火车与航班候选</span><small>双端</small><em class="settings-badge">条件可用</em></div>
+              <div class="capability-inventory-row"><span>知识图片与联网补图</span><small>双端</small><em class="settings-badge">条件可用</em></div>
+            </div>
+            <div class="capability-inventory-group">
+              <h4>对话与现场 · 双端</h4>
+              <div class="capability-inventory-row"><span>详细正文与短口播</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>停止播报与停止生成</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>中文语音输入</span><small>双端</small><em class="settings-badge">条件可用</em></div>
+              <div class="capability-inventory-row"><span>上下文与重启恢复</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>每轮实时时间</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>消息发送时间</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>中文 / English 模式</span><small>双端</small><em class="settings-badge">条件可用</em></div>
+              <div class="capability-inventory-row"><span>拟人化表情与情绪边界</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>前台随行定位</span><small>双端</small><em class="settings-badge">条件可用</em></div>
+            </div>
+            <div class="capability-inventory-group">
+              <h4>判断、执行与审计 · 双端</h4>
+              <div class="capability-inventory-row"><span>澄清与约束重排</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>同一任务修订</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>动作确认与取消</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>可观察执行过程</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>来源、时效与真值边界</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>审计摘要与交付卡</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+            </div>
+            <div class="capability-inventory-group">
+              <h4>本机数据与服务</h4>
+              <div class="capability-inventory-row"><span>本地知识与路线索引</span><small>双端</small><em class="settings-badge safe">可用</em></div>
+              <div class="capability-inventory-row"><span>DeepSeek API</span><small>双端</small><em class="settings-badge">条件可用</em></div>
+              <div class="capability-inventory-row"><span>高德地图、定位与 POI</span><small>仅手机</small><em class="settings-badge">条件可用</em></div>
+              <div class="capability-inventory-row"><span>Bing RSS 免 Key 联网搜索</span><small>双端</small><em class="settings-badge">条件可用</em></div>
+              <div class="capability-inventory-row"><span>可选电脑 Host</span><small>仅手机</small><em class="settings-badge">条件可用</em></div>
+            </div>
+            <div class="capability-inventory-group">
+              <h4>电脑端专用</h4>
+              <div class="capability-inventory-row"><span>访客与接待工作台</span><small>仅电脑</small><em class="settings-badge">条件可用</em></div>
+            </div>
+          </section>
+
+          <section class="settings-card">
+            <div class="settings-heading">
+              <div>
+                <h3>技术链路</h3>
+                <p>每一步都有产品入口或运行合同</p>
+              </div>
+            </div>
+            <ol class="capability-chain">
+              <li>
+                <span>01</span>
+                <div>
+                  <strong>输入与现场</strong>
+                  <p>文字、语音、前台定位、联网开关和图片预览。</p>
+                </div>
+                <em class="settings-badge safe">可用</em>
+              </li>
+              <li>
+                <span>02</span>
+                <div>
+                  <strong>本地任务内核</strong>
+                  <p>意图分类、上下文、知识/路线/商户索引和检查点恢复。</p>
+                </div>
+                <em class="settings-badge safe">可用</em>
+              </li>
+              <li>
+                <span>03</span>
+                <div>
+                  <strong>判断与规划</strong>
+                  <p>必要澄清、约束重排、任务修订、动作门禁和交付自检。</p>
+                </div>
+                <em class="settings-badge safe">可用</em>
+              </li>
+              <li>
+                <span>04</span>
+                <div>
+                  <strong>模型适配器</strong>
+                  <p>DeepSeek 可选；未配置时保留本地确定性模式。</p>
+                </div>
+                <em class="settings-badge">条件可用</em>
+              </li>
+              <li>
+                <span>05</span>
+                <div>
+                  <strong>工具与外部数据</strong>
+                  <p>高德、Open-Meteo、Bing RSS、国内图片和公开旅行网页。</p>
+                </div>
+                <em class="settings-badge">条件可用</em>
+              </li>
+              <li>
+                <span>06</span>
+                <div>
+                  <strong>审计与交付</strong>
+                  <p>来源、时效、回执、审计摘要和可复制交付卡。</p>
+                </div>
+                <em class="settings-badge safe">可用</em>
+              </li>
+            </ol>
+          </section>
+
+          <section class="settings-card capability-boundary">
+            <div class="settings-heading">
+              <div>
+                <h3>当前明确不启用</h3>
+                <p>未实现能力不进入产品主路径</p>
+              </div>
+              <span class="settings-badge blocked">边界</span>
+            </div>
+            <p>
+              后台定位、英文离线语音识别、真实来电身份读取、自动下单/支付/叫车、
+              酒店/12306/航司库存接口、未授权网页操作。
+            </p>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <div id="settingsBackdrop" class="settings-backdrop" hidden>
+      <aside
+        id="settingsDrawer"
+        class="settings-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settingsTitle"
+      >
+        <header class="drawer-header">
+          <div>
+            <h2 id="settingsTitle">设置</h2>
+            <p>本地核心、定位与运行状态</p>
+          </div>
+          <button id="settingsClose" class="header-button" type="button">
+            关闭
+          </button>
+        </header>
+
+        <div class="drawer-scroll">
+          <section class="settings-card">
+            <div class="settings-heading">
+              <div>
+                <h3>随行定位</h3>
+                <p id="settingsLocationStatus">未开启</p>
+              </div>
+              <span id="settingsLocationAddress" class="settings-badge">等待定位</span>
+            </div>
+            <p id="settingsLocationDetail" class="settings-detail">
+              默认关闭，避免后台持续消耗；打开顶部开关即可随行更新。
+            </p>
+            <div class="settings-button-row">
+              <button id="settingsLocateButton" class="soft-button" type="button">
+                仅本次定位
+              </button>
+              <button id="settingsMockButton" class="soft-button" type="button">
+                模拟位置
+              </button>
+            </div>
+            <p class="settings-note">
+              浏览器只提供经纬度和精度。页面不会把近似坐标伪装成街道名。
+            </p>
+          </section>
+
+          <section class="settings-card">
+            <div class="settings-heading">
+              <div>
+                <h3>界面与回复语言</h3>
+                <p id="languageModeStatus">中文</p>
+              </div>
+              <label class="language-select-control" for="languageModeSelect">
+                <span>Language</span>
+                <select id="languageModeSelect" class="provider-key-input">
+                  <option value="zh-CN">中文</option>
+                  <option value="en">English</option>
+                </select>
+              </label>
+            </div>
+            <p class="settings-note">
+              切换后，页面、接待员正文和语音使用同一种语言。默认中文；
+              英文回答需要已启用模型。
+            </p>
+          </section>
+
+          <section class="settings-card">
+            <div class="settings-heading">
+              <div>
+                <h3>电脑 Host</h3>
+                <p>知识、规划、动作与审计由本机提供</p>
+              </div>
+              <span id="settingsCoreStatus" class="settings-badge">连接中</span>
+            </div>
+            <dl class="status-list">
+              <div><dt>连接</dt><dd id="settingsConnection">未连接</dd></div>
+              <div><dt>模型</dt><dd id="settingsModel">等待回执</dd></div>
+              <div><dt>会话</dt><dd id="settingsSession">初始化中</dd></div>
+              <div><dt>审计链</dt><dd id="settingsAudit">等待审计</dd></div>
+            </dl>
+            <div class="provider-panel">
+              <div class="provider-heading">
+                <div>
+                  <strong>DeepSeek 接入</strong>
+                  <p id="providerDetail">正在读取 Provider 状态。</p>
+                </div>
+                <span id="providerBadge" class="settings-badge">读取中</span>
+              </div>
+              <label class="provider-key-label" for="providerKeyInput">
+                API Key
+              </label>
+              <input
+                id="providerKeyInput"
+                class="provider-key-input"
+                type="password"
+                autocomplete="new-password"
+                spellcheck="false"
+                placeholder="输入 Key 后测试或保存；不会写入浏览器"
+              />
+              <div class="provider-actions">
+                <button id="providerTestButton" class="soft-button" type="button">
+                  测试连接
+                </button>
+                <button id="providerSaveButton" class="soft-button" type="button">
+                  保存并启用
+                </button>
+                <button id="providerClearButton" class="soft-button" type="button">
+                  切回本地
+                </button>
+              </div>
+              <p id="providerFeedback" class="settings-note" aria-live="polite">
+                Key 仅在当前 Host 进程内存中存在，重启后需重新输入；不会写入本项目文件。
+              </p>
+            </div>
+            <div class="provider-panel">
+              <div class="provider-heading">
+                <div>
+                  <strong>联网搜索</strong>
+                  <p id="webSearchDetail">正在读取搜索状态。</p>
+                </div>
+                <span id="webSearchBadge" class="settings-badge">读取中</span>
+              </div>
+              <label class="provider-key-label" for="webSearchProvider">
+                Search Provider
+              </label>
+              <select id="webSearchProvider" class="provider-key-input">
+                <option value="bing">Bing RSS 免 Key</option>
+                <option value="bocha">博查</option>
+                <option value="tavily">Tavily</option>
+              </select>
+              <label class="provider-key-label" for="webSearchKeyInput">
+                Search API Key
+              </label>
+              <input
+                id="webSearchKeyInput"
+                class="provider-key-input"
+                type="password"
+                autocomplete="new-password"
+                spellcheck="false"
+                placeholder="输入 Key 后测试或保存；仅保存在当前 Host 内存"
+              />
+              <div class="provider-actions">
+                <button id="webSearchTestButton" class="soft-button" type="button">
+                  测试搜索
+                </button>
+                <button id="webSearchSaveButton" class="soft-button" type="button">
+                  保存并启用
+                </button>
+                <button id="webSearchDisableButton" class="soft-button" type="button">
+                  关闭联网
+                </button>
+              </div>
+              <p id="webSearchFeedback" class="settings-note" aria-live="polite">
+                最多搜索 5 个候选、读取 2 个公开网页；网页内容按不可信资料处理。
+              </p>
+            </div>
+          </section>
+
+          <section class="settings-card">
+            <div class="settings-heading">
+              <div>
+                <h3>会话数据</h3>
+                <p>新会话保留旧记录；清除会删除当前会话数据</p>
+              </div>
+              <span class="settings-badge">本机</span>
+            </div>
+            <p class="settings-detail">
+              “新会话”只切换上下文，旧会话快照和审计账本继续保留。
+              “清除当前会话数据”会删除当前会话快照、事件账本和浏览器会话指针，
+              随后创建空白会话。
+            </p>
+            <div class="settings-button-row">
+              <button id="settingsNewSessionButton" class="soft-button" type="button">
+                新会话
+              </button>
+              <button
+                id="settingsClearSessionButton"
+                class="soft-button session-danger-button"
+                type="button"
+              >
+                清除当前会话数据
+              </button>
+            </div>
+            <p id="sessionDataFeedback" class="settings-note" aria-live="polite">
+              不会删除模型 Key、语言设置或其他会话。
+            </p>
+          </section>
+
+          <section class="settings-card">
+            <div class="settings-heading">
+              <div>
+                <h3>动作边界</h3>
+                <p>所有外部动作都需要单独确认</p>
+              </div>
+              <span class="settings-badge safe">只准备，不代办</span>
+            </div>
+            <p class="settings-detail">
+              接待员可以规划路线并准备地图入口，但不会代替你下单、叫车或付款。
+              每次授权只对当前参数和当前任务版本有效，且只能消费一次。
+            </p>
+          </section>
+
+          <section class="settings-card">
+            <div class="settings-heading">
+              <div>
+                <h3>最近事件</h3>
+                <p>只记录可观察状态，不展示模型隐藏思维链</p>
+              </div>
+            </div>
+            <div id="eventLog" class="event-log" aria-live="polite" hidden></div>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <div id="mediaPreview" class="media-preview" hidden>
+      <div class="media-preview-backdrop" data-close-media="true"></div>
+      <section class="media-preview-card" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+        <header>
+          <div>
+            <h2 id="previewTitle">图片预览</h2>
+            <p id="previewSource"></p>
+          </div>
+          <button id="previewClose" class="header-button" type="button">关闭</button>
+        </header>
+        <img id="previewImage" alt="" />
+        <p id="previewCaption" class="preview-caption"></p>
+        <a id="previewPageLink" class="preview-link" target="_blank" rel="noopener noreferrer" hidden>
+          打开原始来源
+        </a>
+      </section>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script src="/assets/app.js?v=20261127-public-safe-assets"></script>
+  </body>
+</html>

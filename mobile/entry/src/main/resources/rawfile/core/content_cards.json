@@ -1,0 +1,576 @@
+{
+  "schema_version": "saig-local-knowledge/v1",
+  "as_of": "2026-11-23",
+  "runtime_network_required": false,
+  "source_precedence": [
+    "当前赛事官网",
+    "官方赛题 ZIP",
+    "2026 武汉旅游产品手册",
+    "2022 武汉概览（仅历史背景）"
+  ],
+  "source_documents": {
+    "wuhan_handbook": {
+      "file": "2026武汉旅游产品手册.pdf",
+      "pages": 211,
+      "sha256": "A54922680784FBA24F861B917C3EEE0C3CBA4C2F11F875FD051796A4F8F7325E"
+    },
+    "wuhan_overview": {
+      "file": "武汉概览.pdf",
+      "pages": 7,
+      "sha256": "161A77DE8E30929C9EF9B17A55D6D37C24CD7C178D190175E3708D27E5778B1A",
+      "freshness_warning": "2020 年数据与 2021 年鉴内容，只作历史背景"
+    },
+    "spu": {
+      "file": "数命SPU说明.docx",
+      "sha256": "4905F1EF04314449567EC563DA6866FBF5F70DCEC2D855358E3F5D51436BF4C0"
+    },
+    "spu_community": {
+      "file": "数命SPU社区说明.docx",
+      "sha256": "0BBBBA401B38FBD9143EBB547B8D012C47A9D891D663DBA79A95DFDBE6650228"
+    },
+    "saig_rules": {
+      "file": "SAIG数命SPU国际AI大赛说明.docx",
+      "sha256": "5017F710326C260006B36F119C6895D22E07DE33FDF41E0806E8CAB09CA335E2"
+    }
+  },
+  "cards": [
+    {
+      "id": "wuhan-river-city",
+      "title": "武汉：两江交汇的江城",
+      "text": "武汉位于长江与汉水交汇处，由武昌、汉口、汉阳三镇共同构成城市空间。两江三镇不是三个孤立景点，而是理解武汉地理、交通、历史与市民生活的底层结构。讲解应结合当前位置和时间，不把稳定背景写成实时状态。",
+      "tags": ["wuhan", "city", "history", "landmark", "geography"],
+      "keywords": ["武汉", "江城", "两江", "长江", "汉水", "三镇", "武昌", "汉口", "汉阳"],
+      "content_type": "city_overview",
+      "media_refs": [
+        {
+          "asset_id": "knowledge_yangtze_bridges",
+          "caption": "长江与武汉桥梁（原创示意）",
+          "external_query": "武汉长江大桥 实景",
+          "source": "项目原创矢量城市示意；事实文本源自 2026武汉旅游产品手册.pdf 第4页"
+        }
+      ],
+      "source": {
+        "file": "2026武汉旅游产品手册.pdf",
+        "pages": [5, 6, 7, 8, 9, 10, 11, 12, 13]
+      }
+    },
+    {
+      "id": "wuhan-three-towns",
+      "title": "武昌、汉口、汉阳怎么看",
+      "text": "武昌有黄鹤楼、东湖、湖北省博物馆和高校文化；汉口以江汉关、江汉路、黎黄陂路、老汉口街区和商业生活见长；汉阳连接龟山、晴川阁和近代工业记忆。短时游览不宜跨太多区域，应先按距离和文化主题选一片。",
+      "tags": ["wuhan", "geography", "district", "route"],
+      "keywords": ["武昌", "汉口", "汉阳", "三镇怎么玩", "区域", "黄鹤楼", "东湖", "江汉关"],
+      "content_type": "city_overview",
+      "media_refs": [
+        {
+          "asset_id": "knowledge_yangtze_bridges",
+          "caption": "两江三镇城市空间（原创示意）",
+          "external_query": "武汉 两江三镇 实景",
+          "source": "项目原创矢量城市示意；事实文本源自 2026武汉旅游产品手册.pdf 第4页"
+        }
+      ],
+      "source": {
+        "file": "2026武汉旅游产品手册.pdf",
+        "pages": [6, 8, 9, 10, 11, 12, 13, 172, 182]
+      }
+    },
+    {
+      "id": "wuhan-history-layers",
+      "title": "武汉历史层次",
+      "text": "武汉的城市记忆至少可以分三层：长江与汉水塑造的三镇格局；汉口开埠和近代商业建筑留下的街区；近代革命、工业与教育发展形成的城市叙事。回答历史问题时要区分稳定史实与景点当前开放信息。",
+      "tags": ["wuhan", "history", "culture"],
+      "keywords": ["武汉历史", "开埠", "近代", "革命", "工业", "城市记忆"],
+      "content_type": "city_history",
+      "media_refs": [
+        {
+          "asset_id": "knowledge_jianghan_customs",
+          "caption": "汉口近代城市记忆（原创示意）",
+          "external_query": "武汉 江汉关 大楼",
+          "source": "项目原创矢量城市示意；事实文本源自 2026武汉旅游产品手册.pdf 第19页"
+        }
+      ],
+      "source": {
+        "file": "2026武汉旅游产品手册.pdf",
+        "pages": [5, 6, 7, 8, 9, 10, 11, 12, 13, 182, 186, 187, 188, 189, 190, 191]
+      }
+    },
+    {
+      "id": "wuhan-yellow-crane-tower",
+      "title": "黄鹤楼与蛇山",
+      "text": "黄鹤楼是武汉最鲜明的城市符号之一，位于武昌蛇山一带，常与长江大桥、晴川阁和龟山组成一桥两山游览线。讲解可连接诗歌、长江景观和城市视角；开放时间、票价、预约、客流和临时活动必须在使用当天重新确认。",
+      "tags": ["wuhan", "landmark", "history", "route"],
+      "keywords": ["黄鹤楼", "蛇山", "一桥两山", "崔颢", "长江"],
+      "content_type": "landmark",
+      "media_refs": [
+        {
+          "asset_id": "knowledge_yellow_crane",
+          "caption": "黄鹤楼主题（原创示意）",
+          "external_query": "黄鹤楼夜景 武汉",
+          "source": "项目原创矢量城市示意；事实文本源自 2026武汉旅游产品手册.pdf 第6页"
+        }
+      ],
+      "dynamic_fields": ["opening_hours", "tickets", "reservation", "crowd"],
+      "source": {
+        "file": "2026武汉旅游产品手册.pdf",
+        "pages": [6, 7, 8, 172, 173]
+      }
+    },
+    {
+      "id": "wuhan-yangtze-bridge",
+      "title": "武汉长江大桥",
+      "text": "武汉长江大桥连接武昌与汉阳，是两江三镇城市空间的重要地标，也能与龟山、晴川阁、黄鹤楼组成跨江游览线。桥上及周边通行状态受天气、交通和临时管理影响，路线建议不能写成固定实时路况。",
+      "tags": ["wuhan", "landmark", "transport", "route"],
+      "keywords": ["武汉长江大桥", "长江大桥", "龟山", "晴川阁", "跨江"],
+      "content_type": "landmark",
+      "media_refs": [
+        {
+          "asset_id": "knowledge_yangtze_bridges",
+          "caption": "武汉长江桥梁（原创示意）",
+          "external_query": "武汉长江大桥 实景",
+          "source": "项目原创矢量城市示意；事实文本源自 2026武汉旅游产品手册.pdf 第4页"
+        }
+      ],
+      "dynamic_fields": ["traffic", "weather", "temporary_control"],
+      "source": {
+        "file": "2026武汉旅游产品手册.pdf",
+        "pages": [172, 173]
+      }
+    },
+    {
+      "id": "wuhan-east-lake",
+      "title": "东湖与湖光山色",
+      "text": "东湖适合用慢行方式体验，常见组合包括听涛景区、东湖绿道、磨山和东湖之眼。不同入口之间距离较大，安排时应先确认用户想去哪一段、愿意步行或骑行多久，再决定路线。天气、闭园、租车和客流需当天核验。",
+      "tags": ["wuhan", "nature", "lake", "route"],
+      "keywords": ["东湖", "东湖绿道", "听涛", "磨山", "东湖之眼", "骑行", "湖边"],
+      "content_type": "landmark",
+      "media_refs": [
+        {
+          "asset_id": "knowledge_east_lake",
+          "caption": "东湖绿道（原创示意）",
+          "external_query": "武汉 东湖 风景区",
+          "source": "项目原创矢量城市示意；事实文本源自 2026武汉旅游产品手册.pdf 第8页"
+        }
+      ],
+      "dynamic_fields": ["opening_hours", "weather", "rental", "crowd"],
+      "source": {
+        "file": "2026武汉旅游产品手册.pdf",
+        "pages": [174, 179, 180, 181, 192, 193]
+      }
+    },
+    {
+      "id": "wuhan-hubei-museum",
+      "title": "湖北省博物馆",
+      "text": "湖北省博物馆适合与东湖听涛、凌波门、武汉大学和楚河汉街组成荆楚文脉线。讲解可围绕博物馆作为理解荆楚文明的核心一站，但预约、开放、闭馆和展览安排必须使用当天官方信息。",
+      "tags": ["wuhan", "museum", "culture", "route", "indoor"],
+      "keywords": ["湖北省博物馆", "博物馆", "荆楚", "东湖听涛", "武汉大学", "楚河汉街"],
+      "content_type": "landmark",
+      "media_refs": [
+        {
+          "asset_id": "knowledge_hubei_museum",
+          "caption": "湖北省博物馆（原创示意）",
+          "external_query": "湖北省博物馆 大门",
+          "source": "项目原创矢量城市示意；事实文本源自 2026武汉旅游产品手册.pdf 第16页"
+        }
+      ],
+      "dynamic_fields": ["opening_hours", "reservation", "temporary_closure", "exhibitions"],
+      "source": {
+        "file": "2026武汉旅游产品手册.pdf",
+        "pages": [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 180, 181]
+      }
+    },
+    {
+      "id": "wuhan-hankou-architecture",
+      "title": "老汉口建筑与里份",
+      "text": "江汉关、江汉路、水塔、黎黄陂路、巴公房子、同兴里和武汉新天地共同承载汉口开埠以来的建筑与生活记忆。游览重点不是打卡数量，而是通过步行理解沿江商业、里份生活和街区更新。",
+      "tags": ["wuhan", "hankou", "history", "citywalk", "route"],
+      "keywords": ["老汉口", "江汉关", "江汉路", "水塔", "黎黄陂路", "巴公房子", "同兴里", "武汉新天地"],
+      "content_type": "citywalk",
+      "media_refs": [
+        {
+          "asset_id": "knowledge_jianghan_customs",
+          "caption": "老汉口沿江建筑（原创示意）",
+          "external_query": "武汉 江汉关 大楼",
+          "source": "项目原创矢量城市示意；事实文本源自 2026武汉旅游产品手册.pdf 第19页"
+        }
+      ],
+      "source": {
+        "file": "2026武汉旅游产品手册.pdf",
+        "pages": [62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 182, 183, 184, 185]
+      }
+    },
+    {
+      "id": "wuhan-food-culture",
+      "title": "武汉过早与街头饮食",
+      "text": "武汉饮食可以从“过早”理解：过早是城市生活节奏，不只是早餐。热干面、汤粉、面食和小吃可在老汉口、户部巷、吉庆街、万松园等不同片区体验。具体店铺、营业时间、排队、价格和卫生状态必须现场或实时核验，不用固定榜单冒充当前事实。",
+      "tags": ["wuhan", "food", "culture"],
+      "keywords": ["武汉美食", "过早", "热干面", "小吃", "户部巷", "吉庆街", "万松园", "粮道街"],
+      "content_type": "local_culture",
+      "dynamic_fields": ["business_status", "queue", "price"],
+      "source": {
+        "file": "2026武汉旅游产品手册.pdf",
+        "pages": [160, 161, 162, 163, 164, 165, 166, 167, 168, 169]
+      }
+    },
+    {
+      "id": "wuhan-transit",
+      "title": "武汉地铁、轮渡与跨区移动",
+      "text": "武汉跨江跨区距离较大。短时行程应优先减少折返，地铁适合稳定跨区移动，轮渡适合体验长江和连接部分江岸片区。具体线路、末班时间、临时停运和接驳需使用当天官方交通信息。",
+      "tags": ["wuhan", "transport", "route", "practical"],
+      "keywords": ["地铁", "轮渡", "交通", "跨江", "末班", "怎么去", "路线"],
+      "content_type": "practical_guide",
+      "dynamic_fields": ["schedule", "service_status", "traffic"],
+      "source": {
+        "file": "2026武汉旅游产品手册.pdf",
+        "pages": [144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209]
+      }
+    },
+    {
+      "id": "wuhan-seasonal",
+      "title": "武汉四季与赏花",
+      "text": "武汉四季体验差异明显，春季赏花、夏季水景与室内活动、秋季公园和历史街区、冬季博物馆与城市漫游都可成为主题。花期和最佳观赏期受天气影响，不能只按固定月份承诺。",
+      "tags": ["wuhan", "season", "nature", "route"],
+      "keywords": ["武汉季节", "樱花", "荷花", "梅花", "赏花", "春天", "夏天", "秋天", "冬天"],
+      "content_type": "seasonal_guide",
+      "dynamic_fields": ["bloom_status", "weather", "opening_hours"],
+      "source": {
+        "file": "2026武汉旅游产品手册.pdf",
+        "pages": [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 174, 179]
+      }
+    },
+    {
+      "id": "wuhan-rural-family",
+      "title": "武汉近郊与家庭出游",
+      "text": "武汉近郊可围绕木兰山、木兰天池、木兰草原、木兰云雾山、小朱湾、江夏里、野生动物王国和花博汇等方向安排。此类目的地通常需要更长交通时间，适合多半天或一天，不适合硬塞进两小时城市漫游。",
+      "tags": ["wuhan", "rural", "family", "route"],
+      "keywords": ["木兰", "乡村", "近郊", "亲子", "家庭", "天池", "草原", "花博汇"],
+      "content_type": "route_theme",
+      "dynamic_fields": ["opening_hours", "tickets", "transport", "weather"],
+      "source": {
+        "file": "2026武汉旅游产品手册.pdf",
+        "pages": [108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 194, 195]
+      }
+    },
+    {
+      "id": "wuhan-dynamic-boundary",
+      "title": "武汉信息何时必须重新核验",
+      "text": "开放时间、票价、预约、闭馆日、船班、演出、天气、交通、客流和临时关闭都可能变化。知识库提供稳定背景、地点关系和路线候选；以上动态信息不能用离线知识冒充当前事实。",
+      "tags": ["wuhan", "truth_boundary", "safety"],
+      "keywords": ["开放时间", "票价", "预约", "闭馆", "船班", "天气", "交通", "客流", "临时关闭"],
+      "content_type": "truth_boundary",
+      "source": {
+        "file": "2026武汉旅游产品手册.pdf",
+        "section": "动态信息规则"
+      }
+    },
+    {
+      "id": "hankou-citywalk",
+      "title": "江岸老汉口城市漫游",
+      "text": "老汉口连续线可串联江汉关、江汉路、黎黄陂路、巴公房子、武汉新天地与汉口江滩。核心不是赶点位，而是用步行理解开埠建筑、里份生活和长江城市空间。开放状态、实时路线、天气与客流必须出发前重新核验。",
+      "tags": ["route", "hankou", "citywalk", "history"],
+      "keywords": ["老汉口", "江汉关", "江汉路", "黎黄陂路", "巴公房子", "路线"],
+      "content_type": "route_theme",
+      "media_refs": [
+        {
+          "asset_id": "knowledge_jianghan_customs",
+          "caption": "老汉口江汉关（原创示意）",
+          "external_query": "武汉 江汉关 大楼",
+          "source": "项目原创矢量城市示意；事实文本源自 2026武汉旅游产品手册.pdf 第19页"
+        }
+      ],
+      "source": {
+        "file": "2026武汉旅游产品手册.pdf",
+        "pages": [182, 183, 184, 185]
+      }
+    },
+    {
+      "id": "spu-definition",
+      "title": "SPU 与 U = P^S",
+      "text": "SPU 是 Super Person Unit，正式中文名为“超级个体单元”。数命用 U = P^S 表达：U 是创造的价值，P 是人的判断、选择、行动与责任，S 是 AI 带来的外部超级能力。P 越可靠，AI 越能放大价值；判断和责任不成立时，AI 放大的是错误。",
+      "tags": ["spu", "saig", "judgment", "responsibility"],
+      "keywords": ["SPU", "超级个体单元", "U=P^S", "P", "S", "判断", "责任"],
+      "content_type": "concept",
+      "source": {
+        "file": "数命SPU说明.docx",
+        "section": "SPU 定义与 U = P^S"
+      }
+    },
+    {
+      "id": "spu-five-abilities",
+      "title": "SPU 的五项核心能力",
+      "text": "SPU 的五项能力相互衔接：独立判断，理解目标并决定什么值得做；调用 AI，按任务选择工具；组织任务，拆解目标并协调资源；完成交付，把方案变成可验收结果；承担责任，对结果核查、纠错和持续改进。",
+      "tags": ["spu", "ability", "delivery", "responsibility"],
+      "keywords": ["独立判断", "调用AI", "组织任务", "完成交付", "承担责任", "五项能力"],
+      "content_type": "concept",
+      "source": {
+        "file": "数命SPU说明.docx",
+        "section": "五项核心能力"
+      }
+    },
+    {
+      "id": "spu-work-practice",
+      "title": "数命如何实践 SPU",
+      "text": "官方材料称，数命以小型团队和 AI 组织生产力，团队通过 BIWEN 调度智能体、软件、专家和服务商完成任务。该内容属于官方自述实践，可用于解释 SPU 如何落地，但不能外推为行业普遍结论。",
+      "tags": ["spu", "practice", "biwen", "organization"],
+      "keywords": ["SPU实践", "BIWEN", "生产力调度", "小型团队", "一人公司"],
+      "content_type": "provider_claim",
+      "source": {
+        "file": "数命SPU说明.docx",
+        "section": "数命内部实践"
+      }
+    },
+    {
+      "id": "spu-community",
+      "title": "数命 SPU 社区总览",
+      "text": "数命 SPU 社区由数命科技（武汉）有限公司建设运营，在武汉江岸智民里和光谷创新天地布局，两处场地合计近 8000 平方米。社区把真实订单、项目交付、人才培养、供需对接和创业孵化放在同一套机制里。",
+      "tags": ["community", "wuhan", "orders", "fde", "opc"],
+      "keywords": ["社区", "数命社区", "SPU社区", "智民里", "光谷", "真实订单", "人才培养", "创业孵化"],
+      "content_type": "community_overview",
+      "media_refs": [
+        {
+          "asset_id": "knowledge_community_zhiminli",
+          "caption": "智民里建筑群（原创示意）",
+          "external_query": "武汉 智民里 红砖建筑",
+          "source": "项目原创矢量社区示意；事实文本源自 数命SPU社区说明.docx"
+        }
+      ],
+      "source": {
+        "file": "数命SPU社区说明.docx",
+        "section": "社区定位与总体布局"
+      }
+    },
+    {
+      "id": "community-zhiminli",
+      "title": "江岸智民里社区空间",
+      "text": "江岸智民里位于武汉老汉口历史街区语境中，社区规划结合老城街区和生活空间，安排共享工坊、AI 应用场景展示和文旅体验，让创业、工作与日常生活相互衔接。",
+      "tags": ["community", "zhiminli", "wuhan", "jiang-an", "citywalk"],
+      "keywords": ["智民里", "江岸", "共享工坊", "AI应用场景", "文旅体验", "老汉口"],
+      "content_type": "community_location",
+      "media_refs": [
+        {
+          "asset_id": "knowledge_community_zhiminli",
+          "file": "runtime/web/media/knowledge_community_zhiminli.jpg",
+          "caption": "智民里建筑群（原创示意）",
+          "external_query": "武汉 智民里 红砖建筑",
+          "source": "项目原创矢量社区示意；事实文本源自 数命SPU社区说明.docx"
+        },
+        {
+          "asset_id": "knowledge_community_building",
+          "file": "runtime/web/media/knowledge_community_building.jpg",
+          "caption": "社区空间（原创示意）",
+          "external_query": "武汉 江岸 红砖 老建筑",
+          "source": "项目原创矢量社区示意；事实文本源自 数命SPU社区说明.docx"
+        }
+      ],
+      "source": {
+        "file": "数命SPU社区说明.docx",
+        "section": "江岸智民里"
+      }
+    },
+    {
+      "id": "community-guanggu",
+      "title": "光谷创新天地社区空间",
+      "text": "数命 SPU 社区在武汉光谷创新天地布局，与江岸智民里共同承接 AI 工坊、人才、订单、项目协作和创业资源。两处空间承担不同城市区域的创新与交付场景。",
+      "tags": ["community", "guanggu", "wuhan", "innovation"],
+      "keywords": ["光谷", "创新天地", "社区空间", "AI工坊", "项目协作"],
+      "content_type": "community_location",
+      "source": {
+        "file": "数命SPU社区说明.docx",
+        "section": "光谷创新天地"
+      }
+    },
+    {
+      "id": "community-ai-workshop",
+      "title": "AI 工坊",
+      "text": "AI 工坊是社区组织真实订单与交付的重要组成部分。围绕客户需求，参与者协同 AI 工具、智能体和相关服务资源，完成需求分析、方案实施和成果交付，同时把真实项目用于人才培养和创业孵化。",
+      "tags": ["community", "workshop", "order", "delivery"],
+      "keywords": ["AI工坊", "真实订单", "需求分析", "成果交付", "客户需求"],
+      "content_type": "community_program",
+      "media_refs": [
+        {
+          "asset_id": "knowledge_community_building",
+          "caption": "社区历史街区空间（原创示意）",
+          "external_query": "武汉 江岸 红砖 老建筑",
+          "source": "项目原创矢量社区示意；事实文本源自 数命SPU社区说明.docx"
+        }
+      ],
+      "source": {
+        "file": "数命SPU社区说明.docx",
+        "section": "AI 工坊"
+      }
+    },
+    {
+      "id": "community-agent-experience",
+      "title": "AI 智能体体验区",
+      "text": "社区规划 AI 智能体体验区，用于展示和互动体验。客户可从实际业务场景出发，理解智能体能做什么，再衔接需求梳理、方案设计与 AI 工坊交付。",
+      "tags": ["community", "agent", "experience", "business"],
+      "keywords": ["智能体体验区", "智能体展示", "互动体验", "业务场景", "方案设计"],
+      "content_type": "community_program",
+      "source": {
+        "file": "数命SPU社区说明.docx",
+        "section": "AI 智能体体验区"
+      }
+    },
+    {
+      "id": "community-fde",
+      "title": "FDE 交付人才",
+      "text": "社区以“以订单养才”的方式培养 FDE 交付人才：由有交付经验的 SPU 带教，让学习者进入真实项目，重点训练理解客户业务、梳理需求和推动 AI 项目落地。",
+      "tags": ["community", "fde", "talent", "delivery"],
+      "keywords": ["FDE", "交付人才", "以订单养才", "人才培养", "SPU带教"],
+      "content_type": "community_program",
+      "media_refs": [
+        {
+          "asset_id": "knowledge_community_building",
+          "caption": "社区项目交付与协作空间（原创示意）",
+          "external_query": "武汉 江岸 红砖 老建筑",
+          "source": "项目原创矢量社区示意；事实文本源自 数命SPU社区说明.docx"
+        }
+      ],
+      "source": {
+        "file": "数命SPU社区说明.docx",
+        "section": "FDE 人才培养"
+      }
+    },
+    {
+      "id": "community-opc",
+      "title": "OPC 一人公司创业",
+      "text": "OPC 创业孵化面向一人公司等创业主体，围绕政策对接、真实订单、技术应用、项目协作和市场拓展提供支持，目标是帮助创业者形成持续获取需求、组织资源和完成交付的能力。",
+      "tags": ["community", "opc", "startup", "delivery"],
+      "keywords": ["OPC", "一人公司", "创业孵化", "政策对接", "市场拓展"],
+      "content_type": "community_program",
+      "media_refs": [
+        {
+          "asset_id": "knowledge_community_zhiminli",
+          "caption": "智民里社区空间（原创示意）",
+          "external_query": "武汉 智民里 红砖建筑",
+          "source": "项目原创矢量社区示意；事实文本源自 数命SPU社区说明.docx"
+        }
+      ],
+      "source": {
+        "file": "数命SPU社区说明.docx",
+        "section": "OPC 创业孵化"
+      }
+    },
+    {
+      "id": "community-biwen",
+      "title": "BIWEN 组织交付智能体",
+      "text": "官方材料介绍，BIWEN 是数命自研的组织交付智能体，用于需求梳理、任务拆解、生产力调度和交付管理。材料称其已为 32 个主体完成 400 多次生产力组织与交付；这是官方自述数据，应标注来源和时点。",
+      "tags": ["community", "biwen", "agent", "delivery", "provider_claim"],
+      "keywords": ["BIWEN", "组织交付智能体", "需求梳理", "任务拆解", "生产力调度", "交付管理"],
+      "content_type": "provider_claim",
+      "source": {
+        "file": "数命SPU说明.docx",
+        "section": "BIWEN 实践"
+      }
+    },
+    {
+      "id": "community-participation",
+      "title": "如何参与数命 SPU 社区",
+      "text": "社区参与方式围绕真实项目展开：先了解自己的方向和时间，再匹配订单、AI 工坊任务、项目协作、人才培养或创业资源。具体招募批次、费用、入驻条件、课程和订单机会属于动态信息，知识库不能代替当期官方说明。",
+      "tags": ["community", "participation", "fde", "opc"],
+      "keywords": ["怎么参与", "加入社区", "报名", "招募", "入驻", "AI工坊", "FDE", "OPC"],
+      "content_type": "community_guidance",
+      "dynamic_fields": ["recruitment", "fees", "schedule", "eligibility"],
+      "source": {
+        "file": "数命SPU社区说明.docx",
+        "section": "订单、培养与创业机制"
+      }
+    },
+    {
+      "id": "saig-contest",
+      "title": "SAIG 四项比赛能力",
+      "text": "SAIG 线上作品必须能够介绍武汉、介绍数命 SPU 社区、提供武汉旅游规划，并介绍数命 SPU 与 SAIG 比赛。四项能力分别按 25 分评审，作品形式不限，线上采用导师审核。",
+      "tags": ["saig", "contest", "spu", "community", "scoring"],
+      "keywords": ["SAIG", "四项能力", "25分", "导师审核", "线上赛"],
+      "content_type": "competition",
+      "source": {
+        "file": "competition_rules_v0.json",
+        "section": "online_challenge"
+      }
+    },
+    {
+      "id": "saig-schedule",
+      "title": "SAIG 当前赛程",
+      "text": "按当前官网口径，2026-12-17 签到和彩排，12-18 与 12-19 每天 10:00 到 18:00 比赛，两天共 16 小时，12-20 闭幕。下载版 DOCX 的旧“48 小时”口径不再使用。",
+      "tags": ["saig", "schedule", "wuhan", "onsite"],
+      "keywords": ["SAIG时间", "12月18", "12月19", "12月20", "16小时", "48小时"],
+      "content_type": "competition",
+      "dynamic_fields": ["schedule", "registration_deadline"],
+      "source": {
+        "file": "competition_rules_v0.json",
+        "section": "schedule"
+      }
+    },
+    {
+      "id": "saig-selection",
+      "title": "SAIG 线下入围方式",
+      "text": "线下计划共 108 个席位：人气榜前 18 名直邀；其余按中国大陆、中国港澳台和全球三个赛区选拔，每个赛区 30 名，其中 15 名 AI 从业者和 15 名非 AI 从业者，名额不重复计算。",
+      "tags": ["saig", "selection", "onsite", "non_ai"],
+      "keywords": ["SAIG入围", "108", "人气榜", "赛区", "15名", "AI从业者", "非AI从业者"],
+      "content_type": "competition",
+      "source": {
+        "file": "competition_rules_v0.json",
+        "section": "qualification"
+      }
+    },
+    {
+      "id": "saig-submission",
+      "title": "SAIG 报名与作品提交",
+      "text": "个人免费报名，不设组队。必须提交报名信息、项目简介和可访问的演示视频链接；产品体验链接和项目主页链接为选填。视频需完整展示项目内容，并在评审期间保持有效，发布时使用 #SAIG。",
+      "tags": ["saig", "submission", "video", "registration"],
+      "keywords": ["SAIG报名", "项目简介", "演示视频", "产品体验链接", "项目主页", "#SAIG"],
+      "content_type": "competition",
+      "source": {
+        "file": "competition_rules_v0.json",
+        "section": "submission"
+      }
+    },
+    {
+      "id": "saig-review-market",
+      "title": "SAIG 最终评分与市场验证",
+      "text": "线上四项各 25 分，满分 100 分，导师审核且评分不对外公开。进入线下后，最终成绩由现场表现和市场验证组成，其中现场占 40%，市场验证占 60%，市场验证持续到 2027-03-31。",
+      "tags": ["saig", "scoring", "market", "onsite"],
+      "keywords": ["SAIG评分", "导师审核", "现场40%", "市场验证60%", "2027年3月31"],
+      "content_type": "competition",
+      "source": {
+        "file": "competition_rules_v0.json",
+        "section": "final_scoring"
+      }
+    },
+    {
+      "id": "saig-registration-caution",
+      "title": "SAIG 报名截止仍是动态信息",
+      "text": "当前官网显示报名顺延开放，但尚未公布新的明确截止时间；官方 DOCX 中的旧截止时间不能当作当前事实。任何提交或对外说明前，必须重新核对官网和官方公告。",
+      "tags": ["saig", "registration", "dynamic", "truth_boundary"],
+      "keywords": ["报名截止", "顺延", "延期", "官网公告", "旧赛程"],
+      "content_type": "truth_boundary",
+      "source": {
+        "file": "competition_rules_v0.json",
+        "section": "registration"
+      }
+    },
+    {
+      "id": "saig-ip",
+      "title": "SAIG 知识产权边界",
+      "text": "参赛前已有成果仍归原权利人，参赛期间形成成果归参赛者，参赛不构成知识产权转让。公开展示、宣传传播、商业采购、独家使用和开源发布需按赛事条款另行确认。",
+      "tags": ["saig", "ip", "legal"],
+      "keywords": ["知识产权", "版权", "开源", "商业采购", "宣传授权"],
+      "content_type": "competition",
+      "source": {
+        "file": "competition_rules_v0.json",
+        "section": "intellectual_property"
+      }
+    },
+    {
+      "id": "action-policy",
+      "title": "城市动作必须确认",
+      "text": "地图、打车或其他外部动作只先生成候选和预览。没有用户明确确认，不执行；采用第三方服务时，必须返回真实状态，未下单不得显示已下单。",
+      "tags": ["action", "confirmation", "safety"],
+      "keywords": ["动作确认", "打车", "地图", "未下单"],
+      "content_type": "policy",
+      "source": {
+        "file": "README.md",
+        "pages": []
+      }
+    }
+  ]
+}

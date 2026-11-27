@@ -1,0 +1,60 @@
+{
+  "route_id": "demo-hankou-heritage",
+  "title": "江岸老汉口九十分钟连续线",
+  "origin": "当前位置",
+  "source_pages": [182, 185],
+  "variants": [
+    {
+      "max_minutes": 180,
+      "stops": [
+        {
+          "name": "步行至江汉关",
+          "duration_minutes": 10,
+          "priority": 1,
+          "note": "以当前位置为前提，不宣称实时路线"
+        },
+        {
+          "name": "江汉关与沿江建筑",
+          "duration_minutes": 15,
+          "priority": 1,
+          "note": "讲武汉开埠与城市空间"
+        },
+        {
+          "name": "黎黄陂路与巴公房子",
+          "duration_minutes": 25,
+          "priority": 1,
+          "note": "老汉口街区与里份"
+        },
+        {
+          "name": "附近轻食",
+          "duration_minutes": 20,
+          "priority": 2,
+          "note": "具体店铺和营业状态需现场核验"
+        },
+        {
+          "name": "返回智民里附近",
+          "duration_minutes": 20,
+          "priority": 1,
+          "note": "预留返程时间"
+        }
+      ]
+    },
+    {
+      "max_minutes": 59,
+      "stops": [
+        {
+          "name": "江汉关与沿江建筑",
+          "duration_minutes": 20,
+          "priority": 1,
+          "note": "短时版本"
+        },
+        {
+          "name": "返回智民里附近",
+          "duration_minutes": 20,
+          "priority": 1,
+          "note": "预留返程时间"
+        }
+      ]
+    }
+  ]
+}

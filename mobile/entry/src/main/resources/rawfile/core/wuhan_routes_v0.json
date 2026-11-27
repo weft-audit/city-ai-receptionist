@@ -1,0 +1,194 @@
+{
+  "schema_version": "saig-wuhan-routes/v0",
+  "as_of": "2026-11-23",
+  "primary_source": {
+    "name": "2026武汉旅游产品手册.pdf",
+    "pages": 211,
+    "sha256": "A54922680784FBA24F861B917C3EEE0C3CBA4C2F11F875FD051796A4F8F7325E"
+  },
+  "background_source": {
+    "name": "武汉概览.pdf",
+    "pages": 7,
+    "sha256": "161A77DE8E30929C9EF9B17A55D6D37C24CD7C178D190175E3708D27E5778B1A",
+    "freshness_warning": "2020 data and 2021 yearbook; not current statistics"
+  },
+  "route_seeds": [
+    {
+      "id": "river_and_towers",
+      "order": 1,
+      "title": "江汉揽胜",
+      "pdf_pages": [172, 173],
+      "stops": [
+        "龟山公园",
+        "晴川阁",
+        "武汉长江大桥",
+        "黄鹤楼公园",
+        "斗级营",
+        "中华路城市阳台"
+      ],
+      "best_for": ["first_visit", "river_city_identity", "landmarks"]
+    },
+    {
+      "id": "seasonal_flowers",
+      "order": 2,
+      "title": "浪漫赏花",
+      "pdf_pages": [174, 179],
+      "stops_by_season": {
+        "spring": ["东湖樱花园", "武汉大学樱花大道", "晴川假日酒店", "龟山风景区", "南岸嘴江滩公园", "月湖风景区"],
+        "summer": ["东湖荷园", "楚河汉街", "沙湖公园"],
+        "autumn": ["解放公园", "古德寺", "武汉新天地", "汉口江滩"],
+        "winter": ["竹叶海梅花坡", "武汉园博园", "汉口里", "长江文明馆"]
+      },
+      "best_for": ["seasonality", "photography", "repeat_visits"]
+    },
+    {
+      "id": "jingchu_culture",
+      "order": 3,
+      "title": "荆楚文脉",
+      "pdf_pages": [180, 181],
+      "stops": [
+        "湖北省博物馆",
+        "东湖听涛景区",
+        "凌波门栈道",
+        "武汉大学",
+        "楚河汉街"
+      ],
+      "best_for": ["museum", "campus", "lake", "one_day"]
+    },
+    {
+      "id": "hankou_citywalk",
+      "order": 4,
+      "title": "都市漫游",
+      "pdf_pages": [182, 185],
+      "stops": [
+        "江汉关博物馆",
+        "江汉路步行街",
+        "汉口水塔",
+        "黎黄陂路",
+        "巴公房子",
+        "武汉新天地",
+        "汉口江滩",
+        "两江夜游"
+      ],
+      "best_for": ["historic_district", "citywalk", "night_view", "competition_venue_context"]
+    },
+    {
+      "id": "red_heritage",
+      "order": 5,
+      "title": "红色印迹",
+      "pdf_pages": [186, 191],
+      "stops": [
+        "武汉革命博物馆",
+        "辛亥革命博物院",
+        "八七会议会址纪念馆",
+        "八路军武汉办事处旧址纪念馆",
+        "武汉二七纪念馆"
+      ],
+      "best_for": ["history", "education", "indoor"]
+    },
+    {
+      "id": "east_lake",
+      "order": 6,
+      "title": "湖光山色",
+      "pdf_pages": [192, 193],
+      "stops": [
+        "东湖听涛景区",
+        "东湖绿道",
+        "磨山风景区",
+        "东湖之眼"
+      ],
+      "best_for": ["nature", "cycling", "family"]
+    },
+    {
+      "id": "rural_leisure",
+      "order": 7,
+      "title": "乡村休闲",
+      "pdf_pages": [194, 195],
+      "stops": [
+        "木兰山",
+        "木兰天池",
+        "木兰草原",
+        "木兰云雾山",
+        "小朱湾",
+        "灵山风景区",
+        "江夏里",
+        "武汉野生动物王国",
+        "花博汇"
+      ],
+      "best_for": ["suburban", "nature", "family", "multi_day"]
+    },
+    {
+      "id": "technology_study",
+      "order": 8,
+      "title": "科技研学",
+      "pdf_pages": [196, 197],
+      "stops": [
+        "湖北省科技馆",
+        "中国建筑科技馆",
+        "光谷空轨",
+        "光谷步行街"
+      ],
+      "best_for": ["technology", "family", "indoor", "youth"]
+    },
+    {
+      "id": "play_parks",
+      "order": 9,
+      "title": "潮玩乐园",
+      "pdf_pages": [198, 199],
+      "stops": [
+        "武汉欢乐谷",
+        "武商梦时代",
+        "武汉动物园",
+        "拓高乐武汉体育娱乐中心"
+      ],
+      "best_for": ["entertainment", "family", "young_visitors"]
+    },
+    {
+      "id": "metro_city",
+      "order": 10,
+      "title": "地铁阅城",
+      "pdf_pages": [200, 209],
+      "stops": [
+        "一桥两山经典线",
+        "汉口漫游",
+        "三日地铁线",
+        "地铁线路主题点位"
+      ],
+      "best_for": ["public_transport", "multi_day", "low_car_dependency"]
+    }
+  ],
+  "demo_route_candidates": [
+    {
+      "id": "demo-hankou-heritage",
+      "label": "江岸老汉口连续线",
+      "steps": ["江汉关", "江汉路", "水塔", "黎黄陂路", "巴公房子", "武汉新天地", "汉口江滩", "两江夜景"],
+      "priority": 1,
+      "reason": "closest_to_competition_venue"
+    },
+    {
+      "id": "demo-river-crossing",
+      "label": "一桥两山经典线",
+      "steps": ["龟山", "晴川阁", "武汉长江大桥", "黄鹤楼", "斗级营", "户部巷或粮道街"],
+      "priority": 2,
+      "reason": "strongest_wuhan_identity"
+    },
+    {
+      "id": "demo-east-lake-culture",
+      "label": "东湖文脉线",
+      "steps": ["湖北省博物馆", "东湖听涛", "凌波门", "武汉大学", "楚河汉街"],
+      "priority": 3,
+      "reason": "museum_lake_campus_nightlife"
+    }
+  ],
+  "dynamic_verification_required": [
+    "opening_hours",
+    "ticket_prices",
+    "reservations",
+    "closing_days",
+    "boat_schedules",
+    "performance_schedules",
+    "weather",
+    "crowd_conditions",
+    "temporary_closures"
+  ]
+}

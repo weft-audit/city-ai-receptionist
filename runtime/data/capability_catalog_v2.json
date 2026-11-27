@@ -1,0 +1,379 @@
+{
+  "schema_version": "2.0",
+  "product": "城市 AI 接待员",
+  "scope": "SAIG 2026 城市服务演示，与控制台项目隔离",
+  "updated_at": "2026-11-25",
+  "status_definitions": {
+    "ready": "当前产品中有真实入口和实现证据",
+    "conditional": "实现存在，但依赖配置、网络、权限或本轮尚未完成真机复核",
+    "disabled": "当前没有实现或明确不启用"
+  },
+  "platform_scope": {
+    "mobile_and_windows": [
+      "city.guide",
+      "city.spu",
+      "city.saig",
+      "city.route",
+      "city.replan",
+      "city.weather",
+      "city.local_places",
+      "city.travel",
+      "media.images",
+      "conversation.dual_output",
+      "conversation.stop",
+      "conversation.chinese_asr",
+      "conversation.context",
+      "time.current",
+      "conversation.message_time",
+      "conversation.bilingual",
+      "conversation.affect",
+      "location.foreground",
+      "judgment.clarify",
+      "judgment.revision",
+      "judgment.action_gate",
+      "judgment.process",
+      "judgment.sources",
+      "delivery.audit",
+      "data.local_core",
+      "tools.deepseek",
+      "tools.web_search"
+    ],
+    "mobile_only": [
+      "tools.amap",
+      "tools.optional_host"
+    ],
+    "windows_only": [
+      "reception.workspace"
+    ]
+  },
+  "user_capabilities": [
+    {
+      "id": "city.guide",
+      "category": "城市接待能力",
+      "name_zh": "武汉讲解",
+      "name_en": "Wuhan guide",
+      "status": "ready",
+      "boundary_zh": "静态知识可本地回答；开放时间、活动和限流需当天核验。",
+      "evidence": "mobile LocalAgentCore + runtime knowledge cards"
+    },
+    {
+      "id": "city.spu",
+      "category": "城市接待能力",
+      "name_zh": "数命 SPU 社区",
+      "name_en": "Shuming SPU community",
+      "status": "ready",
+      "boundary_zh": "介绍智民里、AI 工坊、订单概念，不代表真实入驻或投资承诺。",
+      "evidence": "runtime data/content_cards.json"
+    },
+    {
+      "id": "city.saig",
+      "category": "城市接待能力",
+      "name_zh": "SAIG 与 SPU 知识",
+      "name_en": "SAIG and SPU knowledge",
+      "status": "ready",
+      "boundary_zh": "赛事时间和规则以主办方最新公告为准。",
+      "evidence": "runtime knowledge tests"
+    },
+    {
+      "id": "city.route",
+      "category": "城市接待能力",
+      "name_zh": "短时与全天路线",
+      "name_en": "Short and full-day routes",
+      "status": "ready",
+      "boundary_zh": "路线是候选规划；交通、营业和天气变化需重新核验。",
+      "evidence": "mobile route unit tests + runtime task tests"
+    },
+    {
+      "id": "city.replan",
+      "category": "城市接待能力",
+      "name_zh": "动态重规划",
+      "name_en": "Dynamic replanning",
+      "status": "ready",
+      "boundary_zh": "新约束以同一任务新版本呈现，旧版本可追踪。",
+      "evidence": "route revision tests"
+    },
+    {
+      "id": "city.weather",
+      "category": "城市接待能力",
+      "name_zh": "天气与场景关怀",
+      "name_en": "Weather and contextual care",
+      "status": "conditional",
+      "boundary_zh": "天气依赖 Open-Meteo 与定位；断网时明确降级。",
+      "evidence": "weather plugin tests"
+    },
+    {
+      "id": "city.local_places",
+      "category": "城市接待能力",
+      "name_zh": "餐饮、逛街与周边 POI",
+      "name_en": "Dining, shopping and nearby POIs",
+      "status": "ready",
+      "boundary_zh": "本地商户和 POI 是候选，不冒充实时排队、价格或库存。",
+      "evidence": "local_merchants.json + AMap POI adapter"
+    },
+    {
+      "id": "city.travel",
+      "category": "城市接待能力",
+      "name_zh": "酒店、火车与航班候选",
+      "name_en": "Hotel, train and flight candidates",
+      "status": "conditional",
+      "boundary_zh": "只读取公开网页候选，不接 12306、航司或酒店库存。",
+      "evidence": "mobile travel recommendation tests"
+    },
+    {
+      "id": "media.images",
+      "category": "城市接待能力",
+      "name_zh": "知识图片与联网补图",
+      "name_en": "Knowledge and web images",
+      "status": "conditional",
+      "boundary_zh": "官方知识图优先；联网图失败时保留本地图，不伪造来源。",
+      "evidence": "local media + domestic image adapter tests"
+    },
+    {
+      "id": "conversation.dual_output",
+      "category": "对话与现场",
+      "name_zh": "详细正文与短口播",
+      "name_en": "Detailed text and short speech",
+      "status": "ready",
+      "boundary_zh": "屏幕正文可详细，语音口播保持简短，不使用同一长文直接朗读。",
+      "evidence": "dual text speech tests"
+    },
+    {
+      "id": "conversation.stop",
+      "category": "对话与现场",
+      "name_zh": "停止播报与停止生成",
+      "name_en": "Stop speech and generation",
+      "status": "ready",
+      "boundary_zh": "停止后旧回答不得继续回写。",
+      "evidence": "generation cancellation tests"
+    },
+    {
+      "id": "conversation.chinese_asr",
+      "category": "对话与现场",
+      "name_zh": "中文语音输入",
+      "name_en": "Chinese voice input",
+      "status": "conditional",
+      "boundary_zh": "依赖麦克风权限；真人语音与自动音频抢占仍需按未决台账复核。",
+      "evidence": "HarmonyOS Core Speech + AudioCapturer"
+    },
+    {
+      "id": "conversation.context",
+      "category": "对话与现场",
+      "name_zh": "上下文与重启恢复",
+      "name_en": "Context and restart recovery",
+      "status": "ready",
+      "boundary_zh": "精确位置不复用；恢复的是会话摘要、任务和待确认动作。",
+      "evidence": "Preferences checkpoint + local unit tests"
+    },
+    {
+      "id": "time.current",
+      "category": "对话与现场",
+      "name_zh": "每轮实时时间",
+      "name_en": "Per-turn current time",
+      "status": "ready",
+      "boundary_zh": "每次用户发送消息时重新读取设备时钟，并转换为 Asia/Shanghai；不依赖模型猜测。",
+      "evidence": "LocalAgentCore captureTimeContext + Host session_context"
+    },
+    {
+      "id": "conversation.message_time",
+      "category": "对话与现场",
+      "name_zh": "消息发送时间",
+      "name_en": "Message timestamp",
+      "status": "ready",
+      "boundary_zh": "用户消息在发送时锁定时间，接待员消息在回答开始时锁定时间；气泡下方独立显示 Asia/Shanghai 时间，跨天补充日期。",
+      "evidence": "mobile ChatItem.createdAt + Windows messageTimeLabel + unit/UI tests"
+    },
+    {
+      "id": "conversation.affect",
+      "category": "对话与现场",
+      "name_zh": "拟人化表情与情绪边界",
+      "name_en": "Friendly expression with emotion boundaries",
+      "status": "ready",
+      "boundary_zh": "表情和短句只用于表达语气，不代表模型拥有真实情绪。",
+      "evidence": "affect event + mobile/web rendering"
+    },
+    {
+      "id": "conversation.bilingual",
+      "category": "对话与现场",
+      "name_zh": "中文 / English 模式",
+      "name_en": "Chinese / English mode",
+      "status": "conditional",
+      "boundary_zh": "英文正文需要可用模型；英文离线 ASR 当前未实现。",
+      "evidence": "language mode tests"
+    },
+    {
+      "id": "location.foreground",
+      "category": "对话与现场",
+      "name_zh": "前台随行定位",
+      "name_en": "Foreground live location",
+      "status": "conditional",
+      "boundary_zh": "只在用户开启且应用前台时运行；后台定位未启用。",
+      "evidence": "LiveLocationService + location privacy tests"
+    },
+    {
+      "id": "judgment.clarify",
+      "category": "判断、执行与审计",
+      "name_zh": "澄清与约束重排",
+      "name_en": "Clarification and constraint handling",
+      "status": "ready",
+      "boundary_zh": "信息不足时先问最小必要问题，不为凑答案强行检索。",
+      "evidence": "local task routing tests"
+    },
+    {
+      "id": "judgment.revision",
+      "category": "判断、执行与审计",
+      "name_zh": "同一任务修订",
+      "name_en": "Task revision",
+      "status": "ready",
+      "boundary_zh": "新条件生成新版本，旧版本保留，不把修订伪装成新任务。",
+      "evidence": "revision contract tests"
+    },
+    {
+      "id": "judgment.action_gate",
+      "category": "判断、执行与审计",
+      "name_zh": "动作确认与取消",
+      "name_en": "Action confirmation and cancellation",
+      "status": "ready",
+      "boundary_zh": "地图只准备入口；不自动下单、支付、叫车或填写目的地。",
+      "evidence": "action gateway tests + device acceptance"
+    },
+    {
+      "id": "judgment.process",
+      "category": "判断、执行与审计",
+      "name_zh": "可观察执行过程",
+      "name_en": "Observable execution process",
+      "status": "ready",
+      "boundary_zh": "展示可观察步骤，不冒充模型隐藏思维链。",
+      "evidence": "execution process UI + runtime tests"
+    },
+    {
+      "id": "judgment.sources",
+      "category": "判断、执行与审计",
+      "name_zh": "来源、时效与真值边界",
+      "name_en": "Sources, freshness and truth boundaries",
+      "status": "ready",
+      "boundary_zh": "来源数、访问时间和动态信息限制与交付卡保持一致。",
+      "evidence": "presentation + audit runtime tests"
+    },
+    {
+      "id": "delivery.audit",
+      "category": "判断、执行与审计",
+      "name_zh": "审计摘要与交付卡",
+      "name_en": "Audit summary and delivery card",
+      "status": "ready",
+      "boundary_zh": "展示可观察执行状态，不冒充隐藏思维链。",
+      "evidence": "AuditSummary + delivery tests"
+    },
+    {
+      "id": "data.local_core",
+      "category": "本机数据与服务",
+      "name_zh": "本地知识与路线索引",
+      "name_en": "On-device knowledge and route index",
+      "status": "ready",
+      "boundary_zh": "静态资料可本地使用；动态事项仍需联网或人工核验。",
+      "evidence": "LocalAgentCore.health"
+    },
+    {
+      "id": "tools.deepseek",
+      "category": "本机数据与服务",
+      "name_zh": "DeepSeek API",
+      "name_en": "DeepSeek API",
+      "status": "conditional",
+      "boundary_zh": "需要用户配置 Key；未配置时保留本地确定性模式。",
+      "evidence": "SaigClient provider control"
+    },
+    {
+      "id": "tools.amap",
+      "category": "本机数据与服务",
+      "name_zh": "高德地图、定位与 POI",
+      "name_en": "AMap map, location and POIs",
+      "status": "conditional",
+      "boundary_zh": "依赖有效 Key、隐私同意和网络；临时 Key 生命周期未定。",
+      "evidence": "AmapMapPanel + keyed HAP acceptance"
+    },
+    {
+      "id": "tools.web_search",
+      "category": "本机数据与服务",
+      "name_zh": "Bing RSS 免 Key 联网搜索",
+      "name_en": "Bing RSS keyless web search",
+      "status": "conditional",
+      "boundary_zh": "依赖网络可达；最多读取少量公开网页，内容按不可信资料处理。",
+      "evidence": "web_search tests + live HAP acceptance"
+    },
+    {
+      "id": "tools.optional_host",
+      "category": "本机数据与服务",
+      "name_zh": "可选电脑 Host",
+      "name_en": "Optional computer Host",
+      "status": "conditional",
+      "boundary_zh": "手机本地核心可独立运行；Host 用于兼容旧链路和联调。",
+      "evidence": "SaigClient reconnect tests"
+    },
+    {
+      "id": "reception.workspace",
+      "category": "双角色接待",
+      "name_zh": "访客与接待工作台",
+      "name_en": "Visitor and reception workbench",
+      "status": "conditional",
+      "boundary_zh": "仅 Windows 端；资源、政策和发送渠道当前为受控演示适配器。",
+      "evidence": "Windows /reception + reception tests"
+    }
+  ],
+  "toolchain": [
+    {
+      "id": "chain.input",
+      "step": "01",
+      "name_zh": "输入与现场",
+      "name_en": "Input and context",
+      "status": "ready",
+      "detail_zh": "文字输入 · 中文语音 · 前台定位 · 联网开关"
+    },
+    {
+      "id": "chain.local_core",
+      "step": "02",
+      "name_zh": "本地任务内核",
+      "name_en": "On-device task core",
+      "status": "ready",
+      "detail_zh": "意图分类 · 上下文 · 本地知识/路线/商户索引"
+    },
+    {
+      "id": "chain.judgment",
+      "step": "03",
+      "name_zh": "判断与规划",
+      "name_en": "Judgment and planning",
+      "status": "ready",
+      "detail_zh": "必要澄清 · 约束重排 · 任务修订 · 动作门禁"
+    },
+    {
+      "id": "chain.model",
+      "step": "04",
+      "name_zh": "模型适配器",
+      "name_en": "Model adapters",
+      "status": "conditional",
+      "detail_zh": "DeepSeek 可选 · 未配置时保留本地模式"
+    },
+    {
+      "id": "chain.tools",
+      "step": "05",
+      "name_zh": "工具与外部数据",
+      "name_en": "Tools and external data",
+      "status": "conditional",
+      "detail_zh": "高德 · Open-Meteo · Bing RSS · 国内图片 · 公开旅行网页"
+    },
+    {
+      "id": "chain.audit",
+      "step": "06",
+      "name_zh": "审计与交付",
+      "name_en": "Audit and delivery",
+      "status": "ready",
+      "detail_zh": "来源 · 时效 · 动作回执 · 审计摘要 · 可复制交付卡"
+    }
+  ],
+  "disabled_capabilities": [
+    "后台定位",
+    "英文离线语音识别",
+    "真实来电身份读取",
+    "自动下单/支付/叫车",
+    "酒店/12306/航司库存",
+    "未授权网页操作"
+  ]
+}

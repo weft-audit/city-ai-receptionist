@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="城市 AI 接待员双角色接待协作演示：来访者、接待工作台、审批、模拟发送和审计。"
+    />
+    <title>城市 AI 接待员 · 接待协作演示</title>
+    <link rel="stylesheet" href="/assets/reception.css?v=20261124-r1" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="page-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">AI</span>
+          <div>
+            <span>城市 AI 接待员</span>
+            <h1>双角色接待协作</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="mode-badge">本地演示</span>
+          <a class="quiet-link" href="/">返回来访者对话</a>
+        </div>
+      </header>
+
+      <section class="boundary-banner">
+        <strong>演示边界</strong>
+        <span>
+          动态资源、政策版本、微信与邮件发送均为本地演示适配器。不会连接真实政务库、
+          微信、邮件服务器，也不会实际发送消息。
+        </span>
+      </section>
+
+      <nav class="role-tabs" aria-label="接待角色">
+        <button class="role-tab is-active" type="button" data-role="visitor">
+          来访者
+        </button>
+        <button class="role-tab" type="button" data-role="staff">
+          接待工作台
+        </button>
+      </nav>
+
+      <main id="visitorView" class="role-view">
+        <section class="panel form-panel">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Visitor intake</span>
+              <h2>说明本次来访需求</h2>
+            </div>
+            <span class="status-chip">公开字段优先</span>
+          </div>
+          <p class="section-copy">
+            先创建一条来访事项。填写内容只保存在本机 Host 原型存储中；请勿填写真实敏感信息。
+          </p>
+
+          <form id="visitorForm" class="intake-form">
+            <div class="field-grid">
+              <label>
+                <span>称呼</span>
+                <input
+                  id="visitorName"
+                  maxlength="80"
+                  placeholder="请输入称呼"
+                  required
+                />
+              </label>
+              <label>
+                <span>单位</span>
+                <input
+                  id="organization"
+                  maxlength="160"
+                  placeholder="请输入单位，可选"
+                />
+              </label>
+              <label>
+                <span>来访身份</span>
+                <select id="visitorType">
+                  <option selected>投资客商</option>
+                  <option>政府考察团</option>
+                  <option>游客</option>
+                  <option>研学学生</option>
+                  <option>境外访客</option>
+                  <option>办事人员</option>
+                </select>
+              </label>
+              <label>
+                <span>入口渠道</span>
+                <select id="channel">
+                  <option value="email" selected>邮件</option>
+                  <option value="wechat">微信（模拟）</option>
+                  <option value="app">手机 App</option>
+                </select>
+              </label>
+              <label>
+                <span>人数</span>
+                <input id="partySize" type="number" min="1" max="100" value="1" />
+              </label>
+              <label>
+                <span>演示联系方式</span>
+                <input
+                  id="contact"
+                  value=""
+                  placeholder="例如 visitor@example.com"
+                  maxlength="160"
+                  autocomplete="off"
+                />
+              </label>
+            </div>
+            <label>
+              <span>本次来访需求</span>
+              <textarea
+                id="need"
+                rows="6"
+                maxlength="1200"
+                placeholder="请描述来访需求、时间和人数"
+                required
+              ></textarea>
+            </label>
+            <div class="form-footer">
+              <span id="visitorFormStatus">等待创建接待事项</span>
+              <button class="primary-button" type="submit">建立接待事项</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="visitorCasePanel" class="panel result-panel" hidden>
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Visitor status</span>
+              <h2 id="visitorCaseTitle">接待事项</h2>
+            </div>
+            <span id="visitorStatus" class="status-chip">NEW</span>
+          </div>
+          <div id="visitorCaseMeta" class="meta-grid"></div>
+          <div class="message-block">
+            <h3>接待员批准后的消息</h3>
+            <p id="visitorApprovedMessage">暂时还没有已批准消息。</p>
+          </div>
+          <div class="message-block">
+            <h3>已下发通知</h3>
+            <div id="visitorMessages" class="message-list"></div>
+          </div>
+          <p class="fine-print">
+            来访者端不会显示内部备注、敏感政策字段、审核草稿和员工操作记录。
+          </p>
+        </section>
+      </main>
+
+      <main id="staffView" class="role-view" hidden>
+        <section id="staffAuthPanel" class="panel staff-auth-panel">
+          <div class="auth-copy">
+            <span class="eyebrow">Staff access</span>
+            <h2>进入接待工作台</h2>
+            <p>
+              登录码只在本次 Host 进程有效，由 Host 启动终端显示；也可通过
+              <code>SAIG_RECEPTION_STAFF_CODE</code> 显式配置。
+            </p>
+          </div>
+          <form id="staffLoginForm" class="staff-login-form">
+            <label>
+              <span>接待员登录码</span>
+              <input
+                id="staffCodeInput"
+                type="password"
+                autocomplete="one-time-code"
+                spellcheck="false"
+                required
+              />
+            </label>
+            <button class="primary-button" type="submit">进入工作台</button>
+          </form>
+          <p id="staffAuthStatus" class="fine-print">
+            未验证员工身份。
+          </p>
+        </section>
+
+        <section id="staffLayout" class="staff-layout" hidden>
+          <aside class="panel case-list-panel">
+            <div class="section-heading compact">
+              <div>
+                <span class="eyebrow">Reception console</span>
+                <h2>接待事项</h2>
+              </div>
+              <button id="refreshCases" class="soft-button" type="button">
+                刷新
+              </button>
+              <button id="staffLogout" class="text-button" type="button">
+                退出
+              </button>
+            </div>
+            <p class="demo-role-note">
+              比赛演示模式：页面用角色头区分员工端，不代表生产身份认证已接入。
+            </p>
+            <div id="caseList" class="case-list"></div>
+          </aside>
+
+          <section class="panel case-detail-panel">
+            <div id="emptyDetail" class="empty-state">
+              从左侧选择一条接待事项，或先从来访者页创建。
+            </div>
+            <div id="caseDetail" hidden>
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">Case workspace</span>
+                  <h2 id="staffCaseTitle">接待事项</h2>
+                </div>
+                <span id="staffStatus" class="status-chip">NEW</span>
+              </div>
+
+              <div id="staffCaseMeta" class="meta-grid"></div>
+
+              <div class="split-panels">
+                <section class="subpanel">
+                  <h3>动态资源</h3>
+                  <div id="resourceList" class="evidence-list"></div>
+                </section>
+                <section class="subpanel">
+                  <h3>政策口径候选</h3>
+                  <div id="policyList" class="evidence-list"></div>
+                </section>
+              </div>
+
+              <section class="subpanel draft-panel">
+                <div class="subsection-heading">
+                  <div>
+                    <h3>回复草稿与人工批准</h3>
+                    <p>AI 只生成候选稿；发送前必须由接待人员确认。</p>
+                  </div>
+                  <button id="generateDraft" class="soft-button" type="button">
+                    生成草稿
+                  </button>
+                </div>
+                <textarea id="messageEditor" rows="7"></textarea>
+                <div class="action-row">
+                  <button id="approveMessage" class="primary-button" type="button">
+                    批准这条回复
+                  </button>
+                  <button id="prepareEmail" class="soft-button" type="button">
+                    准备邮件入口
+                  </button>
+                  <button id="sendEmail" class="soft-button" type="button">
+                    模拟邮件发送
+                  </button>
+                  <button id="sendWechat" class="soft-button" type="button">
+                    模拟微信发送
+                  </button>
+                </div>
+                <p id="deliveryState" class="delivery-state">
+                  尚未批准或发送。
+                </p>
+                <a
+                  id="preparedEmailLink"
+                  class="prepared-link"
+                  href="#"
+                  hidden
+                >
+                  打开已填好的邮件草稿
+                </a>
+              </section>
+
+              <div class="split-panels">
+                <section class="subpanel">
+                  <h3>人工接管</h3>
+                  <textarea id="handoffReason" rows="3">涉及招商底价，需要内部人员核对正式口径。</textarea>
+                  <button id="handoffButton" class="danger-button" type="button">
+                    转人工接待
+                  </button>
+                </section>
+                <section class="subpanel">
+                  <h3>回访与线索</h3>
+                  <textarea id="followUpNote" rows="3">回访投资意向，补齐园区面积和人才政策材料。</textarea>
+                  <button id="followUpButton" class="soft-button" type="button">
+                    生成回访任务
+                  </button>
+                </section>
+              </div>
+
+              <section class="subpanel">
+                <div class="subsection-heading">
+                  <h3>审计记录</h3>
+                  <button id="refreshAudit" class="text-button" type="button">
+                    刷新审计
+                  </button>
+                </div>
+                <div id="auditList" class="audit-list"></div>
+              </section>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+    <script src="/assets/reception.js?v=20261124-r1"></script>
+  </body>
+</html>

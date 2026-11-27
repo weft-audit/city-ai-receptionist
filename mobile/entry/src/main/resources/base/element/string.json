@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "城市 AI 接待员"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "城市 AI 接待员"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "城市 AI 接待员"
+    },
+    {
+      "name": "location_permission_reason",
+      "value": "用于在你点击时获取一次当前位置并提供附近的城市讲解与路线建议"
+    },
+    {
+      "name": "microphone_permission_reason",
+      "value": "仅在按住说话时使用麦克风，用于把中文语音转换为文字"
+    }
+  ]
+}

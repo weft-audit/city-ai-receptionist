@@ -1,0 +1,120 @@
+{
+  "schema_version": "saig-competition-rules/v0",
+  "as_of": "2026-11-23T09:55:46-08:00",
+  "timezone": "Asia/Shanghai",
+  "event": {
+    "name": "SAIG 数命SPU国际AI大赛",
+    "theme": "让 AI 属于每一个人 / AI For Everyone",
+    "location": "中国武汉·江岸",
+    "public_dates": "2026-12-18/2026-12-20"
+  },
+  "schedule": {
+    "check_in_and_rehearsal": "2026-12-17",
+    "competition_days": [
+      "2026-12-18",
+      "2026-12-19"
+    ],
+    "daily_competition_hours": "10:00-18:00",
+    "competition_hours_total": 16,
+    "closing_event": "2026-12-20",
+    "market_validation_end": "2027-03-31",
+    "final_results_and_awards": "2027-04 approximated"
+  },
+  "registration": {
+    "status": "EXTENDED_OPEN_PENDING_ANNOUNCEMENT",
+    "original_deadline": "2026-11-20T23:59:59+08:00",
+    "extended_deadline": null,
+    "free": true,
+    "team_allowed": false,
+    "onsite_seats": 108
+  },
+  "submission": {
+    "required": [
+      "registration_information",
+      "project_summary",
+      "public_demonstration_video_link"
+    ],
+    "optional": [
+      "product_demo_link",
+      "project_homepage_link"
+    ],
+    "video_requirements": [
+      "完整演示项目内容",
+      "发布在报名页面支持的平台",
+      "评审期间保持链接有效"
+    ],
+    "required_hashtag": "#SAIG"
+  },
+  "online_challenge": {
+    "title": "武汉数命 SPU 城市 AI 接待员",
+    "form_unrestricted": true,
+    "required_functions": [
+      {
+        "id": "introduce_wuhan",
+        "label": "介绍武汉",
+        "score": 25
+      },
+      {
+        "id": "introduce_spu_community",
+        "label": "介绍数命 SPU 社区",
+        "score": 25
+      },
+      {
+        "id": "plan_wuhan_travel",
+        "label": "提供武汉旅游规划",
+        "score": 25
+      },
+      {
+        "id": "introduce_spu_and_saig",
+        "label": "介绍数命 SPU 与 SAIG 比赛",
+        "score": 25
+      }
+    ],
+    "total_score": 100,
+    "review_mode": "mentor_review",
+    "scores_public": false
+  },
+  "qualification": {
+    "popularity_direct_invites": 18,
+    "regional_selection": {
+      "divisions": 3,
+      "seats_per_division": 30,
+      "ai_practitioners_per_division": 15,
+      "non_ai_practitioners_per_division": 15
+    },
+    "seats_not_double_counted": true
+  },
+  "final_scoring": {
+    "onsite_weight": 0.4,
+    "market_validation_weight": 0.6
+  },
+  "prizes": {
+    "total_value_usd": 1000000,
+    "cash_usd": 500000,
+    "model_usage_credits_usd": 500000,
+    "popularity_first_job_offer": {
+      "role": "武汉 SPU·AI 接待员",
+      "monthly_salary_usd": 10000,
+      "social_insurance": true,
+      "subject_to_formal_offer": true
+    }
+  },
+  "intellectual_property": {
+    "pre_existing_work": "remains_with_original_owner",
+    "competition_deliverables": "owned_by_competitor",
+    "transfer_by_participation": false,
+    "adoption_or_commercial_use": "separate contract",
+    "publicity_use": "requires_confirmation"
+  },
+  "source_precedence": [
+    "current_official_website",
+    "official_competition_zip",
+    "2026_wuhan_tourism_handbook",
+    "2022_wuhan_overview_for_background_only"
+  ],
+  "known_source_issues": [
+    "downloaded_docx_describes_old_48_hour_schedule",
+    "four_language_folders_in_official_zip_are_byte_identical",
+    "registration_extended_but_new_deadline_is_not_announced"
+  ]
+}

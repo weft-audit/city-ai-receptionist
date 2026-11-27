@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef8ff"/>
+      <stop offset="1" stop-color="#d9edff"/>
+    </linearGradient>
+    <linearGradient id="tower" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e73d2"/>
+      <stop offset="1" stop-color="#2055a8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="112" fill="url(#sky)"/>
+  <circle cx="178" cy="65" r="18" fill="#f4bd64" opacity=".9"/>
+  <path d="M31 183 C65 155 95 155 120 183 C145 155 175 155 209 183"
+        fill="none" stroke="#79b9ef" stroke-width="6" stroke-linecap="round"/>
+  <path d="M18 198 C56 178 88 208 120 193 C152 178 184 208 222 188"
+        fill="none" stroke="#a7d4f6" stroke-width="4" stroke-linecap="round"/>
+  <g fill="none" stroke="url(#tower)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 52 L120 81"/>
+    <path d="M111 54 L120 47 L129 54"/>
+    <path d="M91 91 C104 82 136 82 149 91"/>
+    <path d="M84 113 C102 99 138 99 156 113"/>
+    <path d="M76 138 C100 120 140 120 164 138"/>
+    <path d="M92 91 L98 82 L104 91 M112 86 L120 76 L128 86 M136 91 L142 82 L148 91"/>
+    <path d="M84 113 L94 100 L104 113 M112 106 L120 94 L128 106 M136 113 L146 100 L156 113"/>
+    <path d="M76 138 L88 121 L100 138 M108 129 L120 115 L132 129 M140 138 L152 121 L164 138"/>
+    <path d="M100 79 L100 151 M120 74 L120 157 M140 79 L140 151"/>
+    <path d="M88 151 L152 151"/>
+    <path d="M82 166 L158 166"/>
+  </g>
+  <path d="M31 166 C53 149 80 149 101 166"
+        fill="none" stroke="#d18b62" stroke-width="4" stroke-linecap="round"/>
+  <path d="M139 166 C161 149 188 149 209 166"
+        fill="none" stroke="#d18b62" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="43" cy="47" r="9" fill="#d18b62" opacity=".85"/>
+</svg>

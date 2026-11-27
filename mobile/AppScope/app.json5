@@ -1,0 +1,11 @@
+{
+  "app": {
+    "bundleName": "com.example.saigcityagent",
+    "vendor": "example",
+    "versionCode": 1000101,
+    "versionName": "1.1.91",
+    "buildVersion": "52",
+    "icon": "$media:layered_image",
+    "label": "$string:app_name"
+  }
+}
